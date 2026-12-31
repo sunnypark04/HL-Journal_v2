@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { EMOTION_FAMILIES, EMOTIONS, hasMoodData, moodValue, strongestEmotion, type FamilyKey, type Moods } from "@/lib/emotions";
+import { EMOTION_FAMILIES, EMOTIONS, MAX_INTENSITY, hasMoodData, moodValue, strongestEmotion, type FamilyKey, type Moods } from "@/lib/emotions";
 import { parseDayKey } from "@/lib/dates";
 import { cn } from "@/lib/utils";
 import type { Entry } from "@/types/journal";
@@ -100,14 +100,14 @@ export default function RecordsView({ entries, today, onOpen, onWrite }: Props) 
   );
 }
 
-const ORDER: FamilyKey[] = ["bright", "cozy", "low", "tense"];
+const ORDER: FamilyKey[] = ["energized", "calm", "low", "tense"];
 
 /** 네 갈래를 한 원에 담은 표시. 진할수록 그 마음이 컸다 (원본: calendarMoodMark) */
 function MoodMark({ moods }: { moods: Moods | null }) {
   if (!hasMoodData(moods)) return <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-gray-400" />;
   const slices = ORDER.map((family, i) => {
     const max = Math.max(0, ...EMOTIONS.filter((e) => e.family === family).map((e) => moodValue(moods, e.key)));
-    const alpha = Math.round(Math.max(0.12, max / 100) * 255).toString(16).padStart(2, "0");
+    const alpha = Math.round(Math.max(0.12, max / MAX_INTENSITY) * 255).toString(16).padStart(2, "0");
     return `${EMOTION_FAMILIES.find((f) => f.key === family)!.color}${alpha} ${i * 25}% ${(i + 1) * 25}%`;
   });
   return <span className="h-[22px] w-[22px] rounded-full" style={{ background: `conic-gradient(${slices.join(",")})` }} />;
@@ -120,7 +120,7 @@ export function EntryCard({ entry, onOpen }: { entry: Entry; onOpen: () => void 
     <button type="button" onClick={onOpen} className="block w-full rounded-3xl bg-white p-4 text-left shadow-sm">
       <p className="line-clamp-3 whitespace-pre-line text-[15px] leading-relaxed text-gray-900">{entry.content}</p>
       <p className="mt-2 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-gray-600">
-        {top && top.value > 0 && <span className="flex items-center gap-1"><i className="h-2.5 w-2.5 rounded-full" style={{ background: top.color }} />{top.label} {top.value}</span>}
+        {top && top.value > 0 && <span className="flex items-center gap-1"><i className="h-2.5 w-2.5 rounded-full" style={{ background: top.color }} />{top.label} {top.value}/{MAX_INTENSITY}</span>}
         {entry.tags.slice(0, 3).map((t) => <span key={t}>#{t}</span>)}
       </p>
       {answer && <p className="mt-3 border-t border-gray-100 pt-3 text-[13px] leading-relaxed text-gray-700"><span className="text-gray-500">Mongle:</span> {answer}</p>}

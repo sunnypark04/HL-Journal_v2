@@ -73,7 +73,7 @@ export default function WriteFlow({ today, skinId, draft, onDraft, onEntry, onCl
         <>
           <ScreenHeader title="How are you feeling?" onBack={() => onClose(null)} />
           <main className="px-5">
-            <EmotionPicker moods={draft.moods} onChange={(moods) => onDraft({ ...draft, moods })} />
+            <EmotionPicker skinId={skinId} moods={draft.moods} onChange={(moods) => onDraft({ ...draft, moods })} />
             <button type="button" onClick={() => setStep({ kind: "write" })} className="mt-5 w-full rounded-full bg-green-deep py-4 text-[16px] text-white">
               {hasMoodData(draft.moods) ? "Write with these feelings" : "Skip and write"}
             </button>

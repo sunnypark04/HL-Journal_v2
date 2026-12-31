@@ -1,9 +1,8 @@
 /** DB의 일기와 답변을 화면이 쓰는 모양으로 바꾼다 (서버 전용) */
 
 import type { CBTInsight, JournalEntry, MoodCheckIn, Prisma, ReflectDirection, SavorResult } from "@prisma/client";
-import { ANGLES, LENSES, sourcesFor } from "@/lib/lens-bank";
-import type { Moods } from "@/lib/emotions";
-import type { Entry, Reflection, Source } from "@/types/journal";
+import { sanitizeMoods } from "@/lib/emotions";
+import type { Entry, Reflection } from "@/types/journal";
 
 /** SavorResult.reflectionLog */
 export interface SavorLog {
@@ -22,7 +21,8 @@ export interface ReframeLog {
   question: string;
   clue: string | null;
   evidence: string[];
-  book: { id: string; label: string; idea: string; source: Source } | null;
+  /** 답변이 기댄 책 구절. 화면에는 보이지 않고 논문에서 근거를 찾을 때 쓴다 */
+  book: { id: string; label: string; idea: string; source: { text: string } } | null;
   reflectionAnswer: string | null;
 }
 
@@ -36,7 +36,6 @@ export type FullEntry = JournalEntry & {
 
 function fromSavor(r: SavorResult): Reflection {
   const log = r.reflectionLog as unknown as SavorLog;
-  const lens = LENSES[r.lensId];
   return {
     direction: "SAVOR",
     acknowledgment: log.acknowledgment ?? "",
@@ -44,13 +43,6 @@ function fromSavor(r: SavorResult): Reflection {
     question: log.question ?? "",
     clue: null,
     evidence: log.evidence ?? [],
-    basis: lens
-      ? {
-          label: lens.label,
-          text: lens.basis || ANGLES[r.angle]?.basis || "",
-          sources: sourcesFor(r.frameworkIds).map(({ citation, url }) => ({ text: citation, url })),
-        }
-      : null,
     lensId: r.lensId,
     reply: r.confirmedAnswer,
   };
@@ -66,7 +58,6 @@ function fromReframe(r: CBTInsight): Reflection | null {
     question: log.question,
     clue: log.clue,
     evidence: log.evidence ?? [],
-    basis: log.book ? { label: "An idea from a book", text: log.book.idea, sources: [log.book.source] } : null,
     lensId: null,
     reply: log.reflectionAnswer,
   };
@@ -85,7 +76,7 @@ export function toEntry(entry: FullEntry): Entry {
     tags: entry.tags,
     occurredOn: entry.occurredOn ?? entry.createdAt.toISOString().slice(0, 10),
     createdAt: entry.createdAt.toISOString(),
-    moods: (entry.checkIn?.emotionIntensities as Moods | null) ?? null,
+    moods: entry.checkIn ? sanitizeMoods(entry.checkIn.emotionIntensities) : null,
     crisisFlag: entry.crisisFlag,
     reflection: entry.crisisFlag ? null : reflectionOf(entry),
   };

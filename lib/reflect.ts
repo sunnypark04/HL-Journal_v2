@@ -11,7 +11,7 @@ import { maskPII } from "@/lib/utils";
 import { generateJSON } from "@/lib/gemini";
 import { displayLabel } from "@/lib/knowledge";
 import { searchBooks } from "@/lib/book-search";
-import { customEmotions, moodValue, selectedEmotions, type Moods } from "@/lib/emotions";
+import { MAX_INTENSITY, customEmotions, moodValue, sanitizeMoods, selectedEmotions, type Moods } from "@/lib/emotions";
 import {
   READING_INSTRUCTION, READING_SCHEMA, buildReadingPrompt, decideDirection,
   type Reading, type Routing,
@@ -43,10 +43,10 @@ function cleanQuestion(s: unknown): string {
   return q.endsWith("?") ? q : "";
 }
 
-/** "기쁨 60, 긴장 40, 후련함" */
+/** "Happy 4/5, Tense 2/5, Freed" */
 export function describeMoods(moods: Moods | null): string {
   return [
-    ...selectedEmotions(moods).map((e) => `${e.label} ${moodValue(moods, e.key)}`),
+    ...selectedEmotions(moods).map((e) => `${e.label} ${moodValue(moods, e.key)}/${MAX_INTENSITY}`),
     ...customEmotions(moods),
   ].join(", ");
 }
@@ -154,7 +154,7 @@ async function makeReframe(
 export async function reflect(entry: FullEntry, tone: FeedbackTone): Promise<Reflection> {
   if (entry.crisisFlag) throw new CrisisError();
   const text = maskPII(entry.content);
-  const moods = (entry.checkIn?.emotionIntensities as Moods | null) ?? null;
+  const moods = entry.checkIn ? sanitizeMoods(entry.checkIn.emotionIntensities) : null;
 
   try {
     if (looksLikeCrisis(entry.content)) throw new CrisisError();

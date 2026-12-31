@@ -5,7 +5,7 @@ import cbtData from "@/data/cbt_knowledge.json";
 import { prisma } from "@/lib/db";
 import { fail, startSession } from "@/lib/auth";
 import { REFRAME_VERSION, cleanDate, titleFrom, type ReframeLog, type SavorLog } from "@/lib/entries";
-import { moodTypeOf, moodValue, selectedEmotions, customEmotions, strongestEmotion } from "@/lib/emotions";
+import { DEFAULT_INTENSITY, moodTypeOf, moodValue, selectedEmotions, customEmotions, strongestEmotion } from "@/lib/emotions";
 import { ANGLES, LENSES } from "@/lib/lens-bank";
 import { SAMPLE_DOMAIN, SAMPLE_ENTRIES } from "@/lib/sample";
 
@@ -63,7 +63,7 @@ export async function POST(req: NextRequest) {
             mood,
             createdAt,
             emotionTags: [...selectedEmotions(s.moods).filter((e) => moodValue(s.moods, e.key) > 0).map((e) => e.label), ...customEmotions(s.moods)],
-            intensity: strongestEmotion(s.moods)?.value ?? 50,
+            intensity: strongestEmotion(s.moods)?.value ?? DEFAULT_INTENSITY,
             emotionIntensities: s.moods as Prisma.InputJsonValue,
             user: { connect: { id: user.id } },
           },

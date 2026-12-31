@@ -2,8 +2,19 @@
 
 2026-12-29 피드백을 바탕으로 원본([HwanHeeYOU/HL-Journal](https://github.com/HwanHeeYOU/HL-Journal))의 `b7c14f7` 커밋에 Gratitude Lens 코드를 합친 버전입니다. 2026-12-30에 원본 `main`에도 합쳐졌습니다(PR #1).
 
-**2026-12-31에 바꾼 것 (원본에는 아직 없음):** 일기 하나에 알맞은 답변 하나만 자연스럽게 나오게 다듬었습니다. [이번에 바뀐 코드](https://github.com/sunnypark04/HL-Journal_v2/compare/47674ea...main)
+**2026-12-31에 바꾼 것 (원본에는 아직 없음):** [바뀐 코드 보기](https://github.com/sunnypark04/HL-Journal_v2/compare/47674ea...main)
 
+감정 고르기 (노션 "감정 세분화" 문서를 따름)
+
+- 처음에는 몽글이가 있는 카드 네 장만 보입니다. 카드를 누르면 그 카드의 세부 감정이 펼쳐지고, 여러 카드에서 함께 고를 수 있습니다.
+- 세부 감정을 25개에서 18개로 줄였습니다. 목록에 없는 감정은 "Any other feelings?"를 눌러 직접 적습니다.
+- 정도를 0–100에서 1–5로 바꿨습니다. 1–5를 읽는 말은 PANAS의 5점 척도 표현을 따랐습니다.
+- 예전 기록은 읽을 때 자동으로 바뀝니다(60은 3). 없어진 감정 중 Irritated는 Angry로, Lethargic은 Tired로 합치고, 나머지는 사용자가 고른 말 그대로 직접 적은 감정에 남깁니다.
+- 감정 캐릭터 8종 대신 몽글이가 네 감정을 연기합니다. 누른 카드의 몽글이만 움직입니다. 8종 그림 파일은 `public/characters`에 그대로 있습니다.
+
+답변 (일기 하나에 알맞은 답변 하나)
+
+- "Where this comes from"을 화면에서 뺐습니다. 이론과 책 근거는 DB(`SavorResult.frameworkIds`, `lensId`, `CBTInsight.bookInsights`)에 남아 있고, 논문에 쓸 근거는 팀 문서로 따로 정리합니다.
 - 답변을 평가하거나 고치는 버튼("That's right / Not quite")과 반대쪽을 보는 버튼을 뺐습니다. 다 읽으면 "Done" 하나만 있습니다.
 - 공감, 이어지는 말, 질문을 따로 나뉜 상자가 아니라 쪽지 한 장으로 보여 줍니다.
 - 화면에서 Savor와 Reframe이라는 말을 뺐습니다. 코드와 논문에서만 씁니다.
@@ -30,8 +41,7 @@
 
 | 기능 | 출처 | 파일 |
 |---|---|---|
-| 감정 고르기 (네 갈래, 25개 감정, 정도) | Gratitude Lens | `lib/emotions.ts`, `components/write/EmotionPicker.tsx` |
-| 감정에 따라 움직이는 캐릭터 8종 | HL-Journal | `public/characters` |
+| 감정 고르기 (카드 4장, 세부 감정 18개, 정도 1–5) | Gratitude Lens의 방식에 팀 문서 "감정 세분화"를 반영 | `lib/emotions.ts`, `components/write/EmotionPicker.tsx` |
 | 음성 입력, 태그 제안 | HL-Journal | `hooks/useSpeechRecognition.ts`, `components/journal` |
 | 위기 확인 | HL-Journal | `lib/crisis.ts` (번호를 109로 바꿈) |
 | Savor 렌즈 38개 | Gratitude Lens (원본에 이미 옮겨져 있던 것) | `lib/savor-prompt.ts` |
@@ -62,7 +72,7 @@ Gratitude Lens의 로그인은 Supabase Auth를 씁니다. 여기서는 키 없�
 
 1. **명세 고치기.** 명세 R1.4에는 아직 사용자가 카드 두 장 중에서 고른다고 적혀 있습니다.
 2. **로그인 시기.** 명세에서는 Phase 3인데 앞으로 당겼습니다.
-3. **캐릭터.** 감정 캐릭터 8종과 몽글이가 함께 나옵니다. 하나로 합칠지 정해야 합니다.
+3. **Tense 카드의 세부 감정 이름.** 지금은 Tense, Anxious, Angry, Afraid입니다. 노션에는 Tense를 Stressed로 바꿀지가 논의사항으로 남아 있습니다.
 
 ## 실행
 

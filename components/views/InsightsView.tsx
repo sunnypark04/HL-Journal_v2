@@ -4,7 +4,7 @@ import { useState } from "react";
 import Mongle from "@/components/mongle/Mongle";
 import { EntryCard } from "@/components/views/RecordsView";
 import {
-  customEmotions, hasMoodData, moodAverages, selectedEmotions, topEmotions, valenceBalance, type Moods,
+  MAX_INTENSITY, customEmotions, hasMoodData, moodAverages, selectedEmotions, topEmotions, valenceBalance, type Moods,
 } from "@/lib/emotions";
 import { DISCOVER_AT } from "@/lib/discoveries";
 import { parseDayKey, localDayKey } from "@/lib/dates";
@@ -85,13 +85,12 @@ const SERIES = [
 function Trend({ entries }: { entries: Entry[] }) {
   const [pick, setPick] = useState<number | null>(null);
   const points = entries
-    .map((e) => ({ day: e.occurredOn, ...valenceBalance(e.moods) }))
-    .map((p) => ({ day: p.day, positive: Math.round(p.positive * 100), negative: Math.round(p.negative * 100) }));
+    .map((e) => ({ day: e.occurredOn, ...valenceBalance(e.moods) }));
   if (points.length < 2) return <Empty>Pick your feelings in two or more entries<br />to see how they change.</Empty>;
 
   const step = (W - L - R) / (points.length - 1);
   const x = (i: number) => L + i * step;
-  const y = (v: number) => T + ((100 - v) * (H - T - B)) / 100;
+  const y = (v: number) => T + ((MAX_INTENSITY - v) * (H - T - B)) / MAX_INTENSITY;
   const active = pick ?? points.length - 1;
   const p = points[active];
   const short = (key: string) => `${Number(key.slice(5, 7))}/${Number(key.slice(8))}`;
@@ -107,7 +106,7 @@ function Trend({ entries }: { entries: Entry[] }) {
         ))}
       </div>
       <svg viewBox={`0 0 ${W} ${H}`} className="block w-full" role="img" aria-label="Strength of good and hard feelings in each entry">
-        {[0, 50, 100].map((v) => (
+        {[0, 1, 2, 3, 4, 5].map((v) => (
           <g key={v}>
             <line x1={L} x2={W - R} y1={y(v)} y2={y(v)} stroke="#E7E5E0" strokeWidth={1} />
             <text x={L - 6} y={y(v) + 3} textAnchor="end" fontSize={9} fill="#6B7280">{v}</text>
@@ -154,14 +153,14 @@ function TopEmotions({ list }: { list: Array<Moods | null> }) {
           const count = list.filter((m) => m && e.key in m).length;
           // 두 구간에 모두 나온 감정만 비교한다. 한쪽에만 있으면 0과 비교하게 되어 뜻이 달라진다
           const both = has(list.slice(0, 3), e.key) && has(list.slice(3, 6), e.key);
-          const delta = recent[e.key] - before[e.key];
+          const delta = Math.round((recent[e.key] - before[e.key]) * 10) / 10;
           return (
             <li key={e.key}>
               <p className="mb-1 flex justify-between text-[13px] text-gray-800">
                 <span>{e.label} <span className="text-gray-500">{count}×</span></span>
                 <span className="tabular-nums text-gray-600">avg {averages[e.key]}{both && delta !== 0 && ` (${delta > 0 ? "+" : ""}${delta})`}</span>
               </p>
-              <div className="h-2 rounded-r bg-gray-100"><div className="h-2 rounded-r" style={{ width: `${averages[e.key]}%`, background: e.color }} /></div>
+              <div className="h-2 rounded-r bg-gray-100"><div className="h-2 rounded-r" style={{ width: `${(averages[e.key] / MAX_INTENSITY) * 100}%`, background: e.color }} /></div>
             </li>
           );
         })}
@@ -171,10 +170,10 @@ function TopEmotions({ list }: { list: Array<Moods | null> }) {
   );
 }
 
-/** 가까운 감정끼리 이름이 겹치지 않을 만큼만 서로 민다. 이름이 가로로 길어서 좌우를 더 벌린다 (300×230 상자 기준 %) */
+/** 가까운 감정끼리 이름이 겹치지 않을 만큼만 서로 민다. 이름이 가로로 길어서 좌우를 더 벌리고, 양 끝의 축 이름은 비워 둔다 (300×230 상자 기준 %) */
 function placeDots(defs: Array<{ key: string; valence: number; arousal: number }>, averages: Record<string, number>) {
   const [w, h] = [300, 230];
-  const dots = defs.map((d) => ({ key: d.key, size: 18 + averages[d.key] * 0.22, x: (0.5 + d.valence * 0.38) * w, y: (0.5 - d.arousal * 0.38) * h }));
+  const dots = defs.map((d) => ({ key: d.key, size: 18 + (averages[d.key] / MAX_INTENSITY) * 22, x: (0.5 + d.valence * 0.34) * w, y: (0.5 - d.arousal * 0.38) * h }));
   for (let round = 0; round < 60; round++) {
     for (let i = 0; i < dots.length; i++) {
       for (let j = i + 1; j < dots.length; j++) {
@@ -187,7 +186,7 @@ function placeDots(defs: Array<{ key: string; valence: number; arousal: number }
         b.x += (dx / gap) * push; b.y += (dy / gap) * push;
       }
     }
-    for (const d of dots) { d.x = Math.min(w - 38, Math.max(38, d.x)); d.y = Math.min(h - 32, Math.max(32, d.y)); }
+    for (const d of dots) { d.x = Math.min(w - 56, Math.max(56, d.x)); d.y = Math.min(h - 32, Math.max(32, d.y)); }
   }
   return dots.map((d) => ({ ...d, left: (d.x / w) * 100, top: (d.y / h) * 100 }));
 }
@@ -197,7 +196,7 @@ function EmotionMap({ list }: { list: Array<Moods | null> }) {
   const averages = moodAverages(list);
   if (!defs.length) return <Empty>The feelings you pick appear here by how pleasant and how active they are.</Empty>;
   return (
-    <div className="affect-preview" role="img" aria-label={`Emotion map: ${defs.map((d) => `${d.label} average ${averages[d.key]}`).join(", ")}`}>
+    <div className="affect-preview" role="img" aria-label={`Emotion map: ${defs.map((d) => `${d.label} average ${averages[d.key]} out of ${MAX_INTENSITY}`).join(", ")}`}>
       <span className="axis-label axis-top">High energy</span><span className="axis-label axis-bottom">Low energy</span>
       <span className="axis-label axis-left">Hard</span><span className="axis-label axis-right">Good</span>
       <i className="axis-horizontal" /><i className="axis-vertical" />

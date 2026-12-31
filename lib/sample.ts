@@ -21,7 +21,7 @@ export const SAMPLE_ENTRIES: SampleEntry[] = [
     daysAgo: 1,
     content: "I wasn't ready for my presentation, so I was on edge all day. In the evening my roommate listened to me practice, and I calmed down a little.",
     tags: ["Activities", "presentation"],
-    moods: { tension: 80, anxiety: 60, gratitude: 40 },
+    moods: { tension: 4, anxiety: 3, gratitude: 2 },
     reframe: {
       ack: "You were on edge all day because the presentation didn't feel ready.",
       view: "Being nervous might mean you aren't ready, but it might also mean this is a talk you really want to do well.",
@@ -36,7 +36,7 @@ export const SAMPLE_ENTRIES: SampleEntry[] = [
     daysAgo: 2,
     content: "After class I had tteokbokki with Jiho near campus. We didn't talk about anything special, but we both kept laughing.",
     tags: ["People", "tteokbokki"],
-    moods: { joy: 80, love: 50 },
+    moods: { joy: 4, love: 3 },
     savor: {
       lensId: "relationship.shared_energy", variant: 0, angle: "person_lens",
       ack: "You and Jiho kept laughing over tteokbokki without talking about anything special.",
@@ -48,7 +48,7 @@ export const SAMPLE_ENTRIES: SampleEntry[] = [
     daysAgo: 4,
     content: "I finally finished an assignment. It isn't perfect, but it felt so freeing to press submit.",
     tags: ["Activities", "assignment"],
-    moods: { relief: 80, pride: 60, fatigue: 40, custom: ["Freed"] },
+    moods: { relief: 4, pride: 3, fatigue: 2, custom: ["Freed"] },
     savor: {
       lensId: "activity.completion", variant: 0, angle: "inner_state",
       ack: "It isn't perfect, but you finished the assignment and pressed submit.",
@@ -60,7 +60,7 @@ export const SAMPLE_ENTRIES: SampleEntry[] = [
     daysAgo: 6,
     content: "My idea got skipped over at the club meeting. All the way home I kept wondering if I had said it in a weird way.",
     tags: ["People", "club"],
-    moods: { disappointment: 70, anxiety: 50 },
+    moods: { disappointment: 4, anxiety: 3 },
     reframe: {
       ack: "Your idea got skipped over, and it stayed on your mind all the way home.",
       view: "It may not be that you said it in a weird way. The meeting may have been too rushed to get to it.",
@@ -75,7 +75,7 @@ export const SAMPLE_ENTRIES: SampleEntry[] = [
     daysAgo: 7,
     content: "Mom sent me side dishes in the mail. There was a little note stuck to the box of anchovies.",
     tags: ["People", "family"],
-    moods: { gratitude: 90, moved: 70, loneliness: 20 },
+    moods: { gratitude: 5, love: 4, loneliness: 1 },
     savor: {
       lensId: "relationship.being_remembered", variant: 0, angle: "enabling_condition",
       ack: "Mom sent side dishes, with a little note stuck to the box of anchovies.",
@@ -87,7 +87,7 @@ export const SAMPLE_ENTRIES: SampleEntry[] = [
     daysAgo: 9,
     content: "I walked along the Han River by myself around sunset. The wind was cold, but the sky was pink, so I stood there for a long time.",
     tags: ["Places", "walk"],
-    moods: { calm: 80, satisfaction: 50 },
+    moods: { calm: 4, satisfaction: 3 },
     savor: {
       lensId: "environment.nature", variant: 0, angle: "place_lens",
       ack: "You stood by the Han River for a long time, looking at the pink sky.",
@@ -99,7 +99,7 @@ export const SAMPLE_ENTRIES: SampleEntry[] = [
     daysAgo: 11,
     content: "I went to a new café with my classmates at lunch. We each ordered something different and shared it all.",
     tags: ["People", "Places", "café"],
-    moods: { excitement: 60, joy: 70 },
+    moods: { excitement: 3, joy: 4 },
     savor: {
       lensId: "relationship.shared_presence", variant: 0, angle: "person_lens",
       ack: "You and your classmates each ordered something different at the new café and shared it all.",
@@ -111,7 +111,7 @@ export const SAMPLE_ENTRIES: SampleEntry[] = [
     daysAgo: 13,
     content: "It rained all morning and I didn't feel like doing anything. I just lay there looking at my phone.",
     tags: [],
-    moods: { lethargy: 80, sadness: 30 },
+    moods: { fatigue: 4, sadness: 2 },
     reframe: {
       ack: "It was a rainy day, and you didn't feel like doing anything.",
       view: "Maybe it wasn't a day of doing nothing. Maybe it was a day when your body asked for rest.",
@@ -126,7 +126,7 @@ export const SAMPLE_ENTRIES: SampleEntry[] = [
     daysAgo: 16,
     content: "A friend from high school messaged me first, after such a long time. We talked on the phone for two hours.",
     tags: ["People", "friend"],
-    moods: { joy: 70, tenderness: 60 },
+    moods: { joy: 4, love: 3 },
     savor: {
       lensId: "relationship.reconnection", variant: 0, angle: "person_lens",
       ack: "Your friend from high school messaged first, and you talked for two hours.",
@@ -138,7 +138,7 @@ export const SAMPLE_ENTRIES: SampleEntry[] = [
     daysAgo: 20,
     content: "I didn't look at my phone once in three hours at the library. So days like this do happen.",
     tags: ["Places", "Activities", "study"],
-    moods: { pride: 70, satisfaction: 60 },
+    moods: { pride: 4, satisfaction: 3 },
     savor: {
       lensId: "activity.absorption", variant: 0, angle: "enabling_condition",
       ack: "You spent three hours at the library without looking at your phone once.",

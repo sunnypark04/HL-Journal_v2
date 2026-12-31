@@ -444,42 +444,36 @@
   transform: translate(-50%, -50%);
 }
 
-/* ── 감정 체크인 ── */
-.gl .family-face .body { fill: #fff2d8; stroke: #a87958; stroke-width: 2; stroke-linejoin: round; }
-.gl .family-face .face { fill: #725744; stroke: #725744; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.gl .family-face .face path:not(.tear) { fill: none; }
-.gl .family-face .accent { stroke: var(--family-color, #d9b754); stroke-width: 2; }
-.gl .family-face .tear { fill: #9cb8d3; stroke: none; }
+/* ── 감정 카드의 몽글: 연 카드에서만 그 감정처럼 움직인다 ── */
+.gl .card-mongle { transform-origin: 50% 92%; }
+.gl .card-mongle.is-energized { animation: feel-energized .9s ease-in-out infinite; }
+.gl .card-mongle.is-calm { animation: feel-calm 3.6s ease-in-out infinite; }
+.gl .card-mongle.is-tense { animation: feel-tense .5s linear infinite; }
+.gl .card-mongle.is-low { animation: feel-low 4s ease-in-out infinite; }
 
-.gl .mood-range {
-  width: 100%;
-  height: 6px;
-  appearance: none;
-  border-radius: 999px;
-  background: linear-gradient(90deg, var(--mood-color) 0 var(--range-progress), rgb(218 208 194 / 58%) var(--range-progress) 100%);
-  cursor: pointer;
+@keyframes feel-energized {
+  0%, 100% { transform: translateY(0) scale(1.03, .96); }
+  45% { transform: translateY(-7px) scale(.98, 1.03); }
 }
 
-.gl .mood-range::-webkit-slider-thumb {
-  width: 22px;
-  height: 22px;
-  appearance: none;
-  border: 4px solid #fffaf1;
-  border-radius: 50%;
-  background: var(--mood-color);
-  box-shadow: 0 2px 8px rgb(76 55 39 / 18%);
+@keyframes feel-calm {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.035, 1.05); }
 }
 
-.gl .mood-range::-moz-range-thumb {
-  width: 15px;
-  height: 15px;
-  border: 4px solid #fffaf1;
-  border-radius: 50%;
-  background: var(--mood-color);
-  box-shadow: 0 2px 8px rgb(76 55 39 / 18%);
+@keyframes feel-tense {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-1.4px); }
+  75% { transform: translateX(1.4px); }
+}
+
+@keyframes feel-low {
+  0%, 100% { transform: rotate(0) scale(1); }
+  50% { transform: rotate(-2deg) scale(1.02, .95); }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .gl .card-mongle,
   .gl .mongle-wrap.is-celebrating > div:first-child,
   .gl .mongle-acc.is-new,
   .gl .celebrate-burst i,

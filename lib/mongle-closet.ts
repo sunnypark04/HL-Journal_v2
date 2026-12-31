@@ -319,15 +319,3 @@ export function mascotSvg({ accessories = [], newAccessory = "", skinId = "", fa
     ${front}
   </svg>`;
 }
-
-/** 감정 네 갈래의 작은 몽글 얼굴 (원본: emotionMongle) */
-const FAMILY_FACE: Record<string, string> = {
-  bright: `<circle cx="40" cy="42" r="2.3"/><circle cx="58" cy="42" r="2.3"/><path d="M43 49c4 4 9 4 13 0"/><path class="accent" d="M17 22 11 16M49 13V5M80 22l6-6"/>`,
-  cozy: `<path d="M35 42c3 3 6 3 9 0M54 42c3 3 6 3 9 0M44 49c3 2 7 2 10 0"/><path class="accent" d="M77 19c5-5 11-1 7 4-2 3-5 4-7 6-2-2-5-3-7-6-4-5 2-9 7-4Z"/>`,
-  tense: `<path d="m33 37 9 2M65 37l-9 2"/><circle cx="40" cy="43" r="2"/><circle cx="58" cy="43" r="2"/><path d="M44 50c3-2 7-2 10 0"/><path class="accent" d="m18 20-5-7M49 13V4M80 20l5-7"/>`,
-  low: `<path d="M35 43c3-2 6-2 9 0M54 43c3-2 6-2 9 0M43 52c4-4 9-4 13 0"/><path class="tear" d="M65 46c4 5 1 8-2 8s-4-3 2-8Z"/>`,
-};
-
-export function familySvg(family: string): string {
-  return `<svg viewBox="0 0 98 70" aria-hidden="true"><path class="body" d="M25 57c-10 0-17-6-17-14 0-7 5-12 12-14 1-10 10-17 21-16 7-9 22-6 25 5 10 0 19 7 19 17 0 7-5 13-12 16-2 8-10 12-19 9-8 5-20 4-29-3Z"/><g class="face">${FAMILY_FACE[family] ?? FAMILY_FACE.cozy}</g></svg>`;
-}

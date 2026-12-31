@@ -4,10 +4,10 @@ import { useState } from "react";
 import CrisisScreen from "@/components/direction/CrisisScreen";
 import ScreenHeader from "@/components/ui/ScreenHeader";
 import AnswerCard from "@/components/write/AnswerCard";
-import { MoodSliders } from "@/components/write/EmotionPicker";
+import { MoodGauges } from "@/components/write/EmotionPicker";
 import { getSettings } from "@/hooks/useSettings";
 import { api } from "@/lib/api";
-import { customEmotions, moodValue, selectedEmotions, type Moods } from "@/lib/emotions";
+import { MAX_INTENSITY, customEmotions, moodValue, selectedEmotions, type Moods } from "@/lib/emotions";
 import { maskPII } from "@/lib/utils";
 import { longDate } from "@/components/views/RecordsView";
 import type { Entry } from "@/types/journal";
@@ -87,7 +87,7 @@ export default function EntryView({ entry, today, skinId, onBack, onChange, onDe
                 className="mt-1 block w-full rounded-xl border border-gray-200 bg-white px-3 py-2.5 text-[16px] text-gray-900" />
             </label>
             {edit.moods && selectedEmotions(edit.moods).length > 0 && (
-              <div className="rounded-2xl bg-white p-4"><MoodSliders moods={edit.moods} onChange={(moods) => setEdit({ ...edit, moods })} /></div>
+              <div className="rounded-2xl bg-white p-4"><MoodGauges moods={edit.moods} onChange={(moods) => setEdit({ ...edit, moods })} /></div>
             )}
             <button type="button" disabled={busy} onClick={save} className="w-full rounded-full bg-green-deep py-3.5 text-[15px] text-white disabled:opacity-60">Save changes</button>
           </div>
@@ -97,7 +97,7 @@ export default function EntryView({ entry, today, skinId, onBack, onChange, onDe
               <p className="mb-2 text-xs text-gray-500">{longDate(entry.occurredOn)}, {entry.occurredOn.slice(0, 4)}</p>
               <p className="whitespace-pre-line text-[16px] leading-[1.8] text-gray-900">{entry.content}</p>
               <div className="mt-3 flex flex-wrap gap-1.5 text-xs text-gray-700">
-                {selectedEmotions(entry.moods).map((e) => <span key={e.key} className="rounded-full px-2.5 py-1" style={{ background: e.soft }}>{e.label} {moodValue(entry.moods, e.key)}</span>)}
+                {selectedEmotions(entry.moods).map((e) => <span key={e.key} className="rounded-full px-2.5 py-1" style={{ background: e.soft }}>{e.label} {moodValue(entry.moods, e.key)}/{MAX_INTENSITY}</span>)}
                 {customEmotions(entry.moods).map((c) => <span key={c} className="rounded-full bg-cream px-2.5 py-1">{c}</span>)}
                 {entry.tags.map((t) => <span key={t} className="py-1 text-gray-600">#{t}</span>)}
               </div>

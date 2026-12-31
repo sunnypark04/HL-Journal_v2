@@ -4,7 +4,7 @@ import { useState } from "react";
 import Mongle from "@/components/mongle/Mongle";
 import { api } from "@/lib/api";
 import { faceForLens } from "@/lib/mongle";
-import type { Entry, Reflection } from "@/types/journal";
+import type { Entry } from "@/types/journal";
 
 interface Props {
   entry: Entry;
@@ -20,7 +20,8 @@ interface Props {
 /**
  * 일기 하나에 답변 하나 — 몽글의 쪽지 한 장
  * 공감, 이어지는 말, (있으면) 일기 속 좋은 순간, 질문이 한 글로 읽힌다.
- * 어느 방향으로 답했는지는 화면에 드러내지 않고, 고르거나 평가하는 버튼도 두지 않는다.
+ * 어느 방향으로 답했는지와 이론·책 근거는 화면에 드러내지 않고, 고르거나 평가하는 버튼도 두지 않는다.
+ * (근거는 DB의 frameworkIds, lensId, book에 남아 있어 논문을 쓸 때 찾아볼 수 있다)
  */
 export default function AnswerCard({ entry, skinId, onChange, onCrisis, onDone }: Props) {
   const r = entry.reflection!;
@@ -66,8 +67,6 @@ export default function AnswerCard({ entry, skinId, onChange, onCrisis, onDone }
         )}
       </article>
 
-      <Source r={r} />
-
       {saved && !changed && <p role="status" className="mt-3 rounded-xl bg-green-card px-3 py-2 text-[13px] text-green-deep">Saved.</p>}
       {error && <p role="alert" className="mt-3 rounded-xl bg-red-50 px-3 py-2 text-[13px] text-red-700">{error}</p>}
 
@@ -78,26 +77,5 @@ export default function AnswerCard({ entry, skinId, onChange, onCrisis, onDone }
         </button>
       )}
     </div>
-  );
-}
-
-/** 접어 둔 출처. 궁금한 사람만 연다 */
-function Source({ r }: { r: Reflection }) {
-  if (!r.basis && r.evidence.length === 0) return null;
-  return (
-    <details className="mt-3 px-2 text-[13px] leading-relaxed text-gray-600">
-      <summary className="cursor-pointer py-1">Where this comes from</summary>
-      {r.evidence.length > 0 && <p className="mt-1">Your diary: {r.evidence.map((q) => `“${q}”`).join(", ")}</p>}
-      {r.basis && (
-        <div className="mt-1.5">
-          <p>{r.basis.label}: {r.basis.text}</p>
-          {r.basis.sources.map((s) => (
-            <p key={s.text} className="mt-1 text-xs text-gray-500">
-              {s.url ? <a href={s.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">{s.text}</a> : s.text}
-            </p>
-          ))}
-        </div>
-      )}
-    </details>
   );
 }

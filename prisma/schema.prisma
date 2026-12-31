@@ -51,13 +51,13 @@ model MoodCheckIn {
   // Optional fine-grained emotion tags (e.g. "긴장", "설렘", "무기력")
   // Stored as free-text array; not validated against a fixed enum.
   emotionTags String[]
-  // Intensity 0–100 (default 50 = neutral)
-  intensity   Int      @default(50)
+  // Strongest feeling, 1–5 (entries before 2026-12-31 used 0–100)
+  intensity   Int      @default(3)
   // Optional one-liner note (max 120 chars enforced at API level)
   note        String?
 
   // Optional structured emotion intensities — shape:
-  // { joy?: number, calm?: number, sadness?: number, anxiety?: number }
+  // { joy?: 1–5, calm?: 1–5, ..., custom?: string[] } (lib/emotions.ts)
   // kept as Json so it can grow without a migration.
   emotionIntensities Json?
 

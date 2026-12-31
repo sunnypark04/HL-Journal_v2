@@ -6,7 +6,7 @@ A merged draft of [HL Journal](https://github.com/HwanHeeYOU/HL-Journal) and [Gr
 
 All diary entries and replies in the screens are made-up examples.
 
-**What is new:** a four-group emotion check-in with intensity, one note per entry that fits the day (it stays longer with a good moment, or meets a hard one with empathy, another view, and a good moment from the same entry), log in with private entries, Mongle's room, a calendar, and insights.
+**What is new:** an emotion check-in that starts with four Mongle cards and opens into 18 specific feelings rated 1 to 5, one note per entry that fits the day (it stays longer with a good moment, or meets a hard one with empathy, another view, and a good moment from the same entry), log in with private entries, Mongle's room, a calendar, and insights.
 
 **Try it locally** (Mac or Linux, Node.js 20.9 or later):
 

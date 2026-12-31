@@ -41,6 +41,12 @@ export const FACES: Record<string, string> = {
 
   /** 아늑한 표정 — 쉼/여유 렌즈 확인 시 */
   cozy: `<path d="M60 67.5c3 3 7 3 10 0M87 67.5c3 3 7 3 10 0" fill="none" stroke="${INK}" stroke-width="2.3" stroke-linecap="round"/><path d="M75 77c3 2 6 2 8 0" fill="none" stroke="${INK}" stroke-width="2" stroke-linecap="round"/>`,
+
+  // 감정 카드 네 장의 표정 (lib/emotions.ts EMOTION_FAMILIES의 key와 같다)
+  energized: `<circle cx="65" cy="67.5" r="3.1" fill="${INK}"/><circle cx="92" cy="67.5" r="3.1" fill="${INK}"/><path d="M66.2 66l1-.9M93.2 66l1-.9" stroke="#FFFFFF" stroke-width="1.2" stroke-linecap="round"/><path d="M71 74.5c2.6 8 13.4 8 16 0Z" fill="#B97462" stroke="${INK}" stroke-width="1.8" stroke-linejoin="round"/><path d="M27 30l-7-7M39 19l-3-9M124 30l7-7M112 19l3-9" fill="none" stroke="#D9A441" stroke-width="2.6" stroke-linecap="round"/>`,
+  calm: `<path d="M59.5 67.5c3 3.2 7.5 3.2 10.5 0M87 67.5c3 3.2 7.5 3.2 10.5 0" fill="none" stroke="${INK}" stroke-width="2.3" stroke-linecap="round"/><path d="M74.5 76c3 2.4 6 2.4 9 0" fill="none" stroke="${INK}" stroke-width="2" stroke-linecap="round"/><path d="M127 32c-5-3.6-7.6-6-7.6-9a3.8 3.8 0 0 1 7.6-1.4 3.8 3.8 0 0 1 7.6 1.4c0 3-2.6 5.4-7.6 9Z" fill="#A9C092" stroke="#70824E" stroke-width="1.6" stroke-linejoin="round"/>`,
+  tense: `<circle cx="65" cy="69.5" r="2.3" fill="${INK}"/><circle cx="92" cy="69.5" r="2.3" fill="${INK}"/><path d="M58.5 63.5l9-3.4M98.5 63.5l-9-3.4" fill="none" stroke="${INK}" stroke-width="2.1" stroke-linecap="round"/><path d="M71.5 78l3-2.4 3 2.4 3-2.4 3 2.4 3-2.4" fill="none" stroke="${INK}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M111 50c3.4 4.4 4.6 6.4 4.6 8.4a4.6 4.6 0 0 1-9.2 0c0-2 1.2-4 4.6-8.4Z" fill="#BFD6E8" stroke="#7C9BB5" stroke-width="1.4" stroke-linejoin="round"/><path d="M24 34l5-5-5-5 5-5M126 34l5-5-5-5 5-5" fill="none" stroke="#A67BA4" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>`,
+  low: `<path d="M59.5 70c3-2.6 7.5-2.6 10.5 0M87 70c3-2.6 7.5-2.6 10.5 0" fill="none" stroke="${INK}" stroke-width="2.3" stroke-linecap="round"/><path d="M74 80c3-3 7-3 10 0" fill="none" stroke="${INK}" stroke-width="2" stroke-linecap="round"/><path d="M99.5 74c3 4 4.2 5.8 4.2 7.6a4.2 4.2 0 0 1-8.4 0c0-1.8 1.2-3.6 4.2-7.6Z" fill="#9CB8D3"/>`,
 };
 
 export type MongleFace = keyof typeof FACES;

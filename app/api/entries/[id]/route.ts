@@ -3,7 +3,7 @@ import type { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/db";
 import { fail, getUser, unauthorized } from "@/lib/auth";
 import { looksLikeCrisis } from "@/lib/crisis";
-import { sanitizeMoods, moodTypeOf, customEmotions, moodValue, selectedEmotions, strongestEmotion } from "@/lib/emotions";
+import { DEFAULT_INTENSITY, sanitizeMoods, moodTypeOf, customEmotions, moodValue, selectedEmotions, strongestEmotion } from "@/lib/emotions";
 import { ENTRY_INCLUDE, cleanContent, cleanDate, cleanTags, titleFrom, toEntry } from "@/lib/entries";
 
 type Ctx = { params: Promise<{ id: string }> };
@@ -44,7 +44,7 @@ export async function PATCH(req: NextRequest, ctx: Ctx) {
       update: {
         mood: moodTypeOf(moods),
         emotionTags: [...selectedEmotions(moods).filter((e) => moodValue(moods, e.key) > 0).map((e) => e.label), ...customEmotions(moods)],
-        intensity: strongestEmotion(moods)?.value ?? 50,
+        intensity: strongestEmotion(moods)?.value ?? DEFAULT_INTENSITY,
         emotionIntensities: moods as Prisma.InputJsonValue,
       },
     };

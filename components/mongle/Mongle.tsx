@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useMemo } from "react";
-import { familySvg, mascotSvg, type MascotOptions } from "@/lib/mongle-closet";
+import { mascotSvg, type MascotOptions } from "@/lib/mongle-closet";
 import { cn } from "@/lib/utils";
 
 interface Props extends Omit<MascotOptions, "uid"> {
@@ -25,17 +25,6 @@ export default function Mongle({ width = 142, className, accessories, newAccesso
       className={cn("shrink-0 [&>svg]:block [&>svg]:h-full [&>svg]:w-full [&>svg]:overflow-visible", className)}
       style={{ width, height: Math.round((width * 112) / 150) }}
       dangerouslySetInnerHTML={{ __html: html }}
-    />
-  );
-}
-
-/** 감정 네 갈래의 작은 얼굴 */
-export function FamilyFace({ family, className }: { family: string; className?: string }) {
-  return (
-    <div
-      aria-hidden="true"
-      className={cn("family-face [&>svg]:overflow-visible", className)}
-      dangerouslySetInnerHTML={{ __html: familySvg(family) }}
     />
   );
 }

@@ -8,7 +8,7 @@
  */
 
 import type { ReflectDirection } from "@prisma/client";
-import { valenceBalance, type Moods } from "@/lib/emotions";
+import { MAX_INTENSITY, valenceBalance, type Moods } from "@/lib/emotions";
 
 export interface Phrase {
   quote: string;
@@ -79,7 +79,7 @@ function verify(list: unknown, diary: string): Phrase[] {
     .slice(0, 4);
 }
 
-/** 감정 체크인이 구절보다 앞서지 않도록, 가장 강한 감정(100)도 구절 세기 1.5만큼만 더한다 */
+/** 감정 체크인이 구절보다 앞서지 않도록, 가장 강한 감정(5)도 구절 세기 1.5만큼만 더한다 */
 const EMOTION_WEIGHT = 1.5;
 
 export function decideDirection(reading: Pick<Reading, "good" | "hard">, diary: string, moods: Moods | null): Routing {
@@ -88,8 +88,8 @@ export function decideDirection(reading: Pick<Reading, "good" | "hard">, diary: 
   const { positive, negative } = valenceBalance(moods);
   const round = (n: number) => Math.round(n * 100) / 100;
   const scores = {
-    good: round((good[0]?.strength ?? 0) + positive * EMOTION_WEIGHT),
-    hard: round((hard[0]?.strength ?? 0) + negative * EMOTION_WEIGHT),
+    good: round((good[0]?.strength ?? 0) + (positive / MAX_INTENSITY) * EMOTION_WEIGHT),
+    hard: round((hard[0]?.strength ?? 0) + (negative / MAX_INTENSITY) * EMOTION_WEIGHT),
   };
   // 비기면 다시 보기: 공감과 함께 좋았던 순간도 짚어 주므로 양쪽을 모두 다룰 수 있다.
   // 아무 단서도 없는 담담한 일기는 음미하기로 보낸다. 없는 문제를 만들지 않기 위해서다.

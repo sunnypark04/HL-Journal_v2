@@ -3,7 +3,7 @@ import type { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/db";
 import { fail, getUser, unauthorized } from "@/lib/auth";
 import { looksLikeCrisis } from "@/lib/crisis";
-import { hasMoodData, moodTypeOf, moodValue, sanitizeMoods, customEmotions, selectedEmotions, strongestEmotion } from "@/lib/emotions";
+import { DEFAULT_INTENSITY, hasMoodData, moodTypeOf, moodValue, sanitizeMoods, customEmotions, selectedEmotions, strongestEmotion } from "@/lib/emotions";
 import { ENTRY_INCLUDE, cleanContent, cleanDate, cleanTags, titleFrom, toEntry } from "@/lib/entries";
 
 /** GET /api/entries — 내 기록 전체, 최신순 */
@@ -53,7 +53,7 @@ export async function POST(req: NextRequest) {
             create: {
               mood,
               emotionTags: [...selectedEmotions(moods).filter((e) => moodValue(moods, e.key) > 0).map((e) => e.label), ...customEmotions(moods)],
-              intensity: strongestEmotion(moods)?.value ?? 50,
+              intensity: strongestEmotion(moods)?.value ?? DEFAULT_INTENSITY,
               emotionIntensities: moods as Prisma.InputJsonValue,
               user: { connect: { id: user.id } },
             },
