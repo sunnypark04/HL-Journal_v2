@@ -4,7 +4,7 @@
  * 위기 확인 → 개인정보 가리기 → 구절 읽기 → 방향 정하기(lib/direction.ts) → 답변 만들기 → 저장
  */
 
-import type { Prisma, ReflectDirection } from "@prisma/client";
+import type { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/db";
 import { looksLikeCrisis } from "@/lib/crisis";
 import { maskPII } from "@/lib/utils";
@@ -79,7 +79,7 @@ async function recentSavor(userId: string, entryId: string) {
   };
 }
 
-async function makeSavor(entry: FullEntry, text: string, moods: Moods | null, evidence: string[], switched: boolean) {
+async function makeSavor(entry: FullEntry, text: string, moods: Moods | null, evidence: string[]) {
   const recent = await recentSavor(entry.userId, entry.id);
   const llm = await generateJSON<SavorLLMOutput>(
     buildSavorPrompt({ entryText: text, mood: maskPII(describeMoods(moods)), ...recent }),
@@ -93,7 +93,6 @@ async function makeSavor(entry: FullEntry, text: string, moods: Moods | null, ev
     acknowledgment: clean(r.acknowledgment, 220),
     question: cleanQuestion(r.question),
     evidence,
-    switched,
     variantId: r.variantId,
   };
   const data = {
@@ -104,13 +103,12 @@ async function makeSavor(entry: FullEntry, text: string, moods: Moods | null, ev
     reflectionLog: log as unknown as Prisma.InputJsonValue,
     confirmedAnswer: null,
     confirmedText: null,
-    confirmedAt: null,
   };
   await prisma.savorResult.upsert({ where: { entryId: entry.id }, create: { entryId: entry.id, ...data }, update: data });
 }
 
 async function makeReframe(
-  entry: FullEntry, text: string, moods: Moods | null, routing: Routing | null, tone: FeedbackTone, switched: boolean
+  entry: FullEntry, text: string, moods: Moods | null, routing: Routing, tone: FeedbackTone
 ) {
   let chunks: BookChunk[] = [];
   try {
@@ -118,9 +116,10 @@ async function makeReframe(
   } catch (err) {
     console.error("[reflect] book search failed", (err as Error).message); // 책 근거가 없어도 답변은 낸다
   }
-  const hard = routing?.hard.map((p) => p.quote) ?? [];
+  const hard = routing.hard.map((p) => p.quote);
+  const clue = routing.good[0]?.quote ?? null;
   const llm = await generateJSON<ReframeLLMOutput>(
-    buildReframePrompt({ text, moods: maskPII(describeMoods(moods)), tags: entry.tags.map(maskPII), hard, chunks }),
+    buildReframePrompt({ text, moods: maskPII(describeMoods(moods)), tags: entry.tags.map(maskPII), hard, goodMoment: clue, chunks }),
     { systemInstruction: reframeInstruction(tone), schema: REFRAME_SCHEMA, temperature: 0.5, maxOutputTokens: 2048, timeoutMs: 20_000 }
   );
   if (llm.safety === "crisis") throw new CrisisError();
@@ -133,9 +132,8 @@ async function makeReframe(
     version: REFRAME_VERSION,
     view,
     question: cleanQuestion(llm.question),
-    clue: routing?.good[0]?.quote ?? null,
+    clue,
     evidence: hard.slice(0, 2),
-    switched,
     book: chunk && idea
       ? { id: chunk.id, label: displayLabel(chunk.distortionType), idea, source: { text: `${chunk.source.title}, ${chunk.source.author}` } }
       : null,
@@ -145,16 +143,15 @@ async function makeReframe(
     entrySummary: clean(llm.acknowledgment, 220),
     bookInsights: log as unknown as Prisma.InputJsonValue,
     confirmedText: null,
-    confirmedAt: null,
   };
   await prisma.cBTInsight.upsert({ where: { entryId: entry.id }, create: { entryId: entry.id, ...data }, update: data });
 }
 
 /**
- * @param switchTo 사용자가 "다른 쪽으로 볼래요"를 눌렀을 때의 방향. 없으면 앱이 고른다.
+ * 방향은 앱 안에서만 쓴다. 사용자에게는 답변 하나만 보인다.
  * 위기 표현이 있으면 crisisFlag를 저장하고 CrisisError를 던진다.
  */
-export async function reflect(entry: FullEntry, tone: FeedbackTone, switchTo?: ReflectDirection): Promise<Reflection> {
+export async function reflect(entry: FullEntry, tone: FeedbackTone): Promise<Reflection> {
   if (entry.crisisFlag) throw new CrisisError();
   const text = maskPII(entry.content);
   const moods = (entry.checkIn?.emotionIntensities as Moods | null) ?? null;
@@ -163,15 +160,13 @@ export async function reflect(entry: FullEntry, tone: FeedbackTone, switchTo?: R
     if (looksLikeCrisis(entry.content)) throw new CrisisError();
 
     const log = await prisma.reflectChoiceLog.findFirst({ where: { entryId: entry.id }, orderBy: { createdAt: "desc" } });
-    let routing = (log?.routing as unknown as Routing | null) ?? null;
-    if (!switchTo || !routing) routing = await routeDiary(text, moods);
-    const direction = switchTo ?? routing.direction;
-    const switched = Boolean(switchTo && switchTo !== routing.direction);
+    const routing = await routeDiary(text, moods);
+    const { direction } = routing;
 
     if (direction === "SAVOR") {
-      await makeSavor(entry, text, moods, routing.good.slice(0, 2).map((p) => p.quote), switched);
+      await makeSavor(entry, text, moods, routing.good.slice(0, 2).map((p) => p.quote));
     } else {
-      await makeReframe(entry, text, moods, routing, tone, switched);
+      await makeReframe(entry, text, moods, routing, tone);
     }
 
     const saved = await prisma.journalEntry.update({
@@ -180,10 +175,7 @@ export async function reflect(entry: FullEntry, tone: FeedbackTone, switchTo?: R
       include: ENTRY_INCLUDE,
     });
     const choice = {
-      chosenDirection: routing.direction,
-      finalDirection: switched ? direction : null,
-      rejected: switched,
-      rejectReason: switched ? "switched" : null,
+      chosenDirection: direction,
       routing: routing as unknown as Prisma.InputJsonValue,
     };
     if (log) await prisma.reflectChoiceLog.update({ where: { id: log.id }, data: choice });

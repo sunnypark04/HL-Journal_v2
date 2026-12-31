@@ -1,12 +1,12 @@
-# HL Journal v2 (proposal)
+# HL Journal v2
 
-A merged draft of [HL Journal](https://github.com/HwanHeeYOU/HL-Journal) and [Gratitude Lens](https://github.com/sunnypark04/gratitude-lens), built so the team can try the flow before visual design. The original repository is unchanged.
+A merged draft of [HL Journal](https://github.com/HwanHeeYOU/HL-Journal) and [Gratitude Lens](https://github.com/sunnypark04/gratitude-lens), built so the team can try the flow before visual design.
 
 ![HL Journal v2 screens](docs/v2-screens.png)
 
-All diary entries and AI replies in the screens are made-up examples.
+All diary entries and replies in the screens are made-up examples.
 
-**What is new:** a four-group emotion check-in with intensity, one AI reply that chooses between savoring and reframing, log in with private entries, Mongle's room, a calendar, and insights.
+**What is new:** a four-group emotion check-in with intensity, one note per entry that fits the day (it stays longer with a good moment, or meets a hard one with empathy, another view, and a good moment from the same entry), log in with private entries, Mongle's room, a calendar, and insights.
 
 **Try it locally** (Mac or Linux, Node.js 20.9 or later):
 
@@ -16,7 +16,7 @@ cd HL-Journal_v2
 bash start-local.sh
 ```
 
-Then open http://localhost:3002 and choose **Look around with sample entries**. It uses a practice database on your own computer. Without a Gemini key, everything except the AI replies works.
+Then open http://localhost:3002 and choose **Look around with sample entries**. It uses a practice database on your own computer. Without a Gemini key, everything except the replies works.
 
 - [What changed and what the team still needs to decide (Korean)](V2_NOTES.md)
 - [All code changes from the original](https://github.com/sunnypark04/HL-Journal_v2/compare/b7c14f7...main)

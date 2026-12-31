@@ -1,16 +1,25 @@
 # 버전 2 메모
 
-2026-12-29 피드백을 눈으로 볼 수 있게 만든 제안용 버전입니다. 원본 저장소([HwanHeeYOU/HL-Journal](https://github.com/HwanHeeYOU/HL-Journal))는 건드리지 않았습니다.
-원본의 `b7c14f7` 커밋을 바탕으로 Gratitude Lens 코드를 가져와 합쳤습니다.
+2026-12-29 피드백을 바탕으로 원본([HwanHeeYOU/HL-Journal](https://github.com/HwanHeeYOU/HL-Journal))의 `b7c14f7` 커밋에 Gratitude Lens 코드를 합친 버전입니다. 2026-12-30에 원본 `main`에도 합쳐졌습니다(PR #1).
 
-원본과 달라진 곳 전체 보기: https://github.com/sunnypark04/HL-Journal_v2/compare/b7c14f7...main
+**2026-12-31에 바꾼 것 (원본에는 아직 없음):** 일기 하나에 알맞은 답변 하나만 자연스럽게 나오게 다듬었습니다. [이번에 바뀐 코드](https://github.com/sunnypark04/HL-Journal_v2/compare/47674ea...main)
+
+- 답변을 평가하거나 고치는 버튼("That's right / Not quite")과 반대쪽을 보는 버튼을 뺐습니다. 다 읽으면 "Done" 하나만 있습니다.
+- 공감, 이어지는 말, 질문을 따로 나뉜 상자가 아니라 쪽지 한 장으로 보여 줍니다.
+- 화면에서 Savor와 Reframe이라는 말을 뺐습니다. 코드와 논문에서만 씁니다.
+- 힘든 날에는 공감 → 다시 보기 → 같은 일기 속 좋은 순간 → 그 순간을 여는 질문 순서로 이어집니다. 좋은 순간이 없으면 감사를 꺼내지 않습니다.
+- 렌즈 문장을 "I seem to"에서 "You seem to"로 바꿨습니다. 사용자가 확인하던 문장이 몽글이 건네는 말이 되었기 때문입니다.
+- 소품과 큰 발견은 확인 버튼 없이 일기를 쓰면 바로 셉니다.
+- 질문에 남긴 한 줄에도 위기 확인을 합니다.
+
+`b7c14f7`부터 달라진 곳 전체 보기: https://github.com/sunnypark04/HL-Journal_v2/compare/b7c14f7...main
 
 ## 흐름
 
-감정 고르기 → 일기 쓰기 → 위기 확인 → AI가 방향을 정해 답변 하나 → 사용자가 검토 → 몽글이 반응
+감정 고르기 → 일기 쓰기 → 위기 확인 → 몽글이의 답변 하나 → 몽글이 반응
 
-Savor/Reframe을 고르는 화면이 없어졌습니다. AI가 일기에서 좋았던 구절과 힘들었던 구절을 뽑고, 서버가 그 구절이 일기에 정말 있는지 확인한 뒤 방향을 정합니다(`lib/direction.ts`).
-힘든 쪽으로 정해지면 공감, 다른 시각, 질문 순서로 답합니다. 같은 일기에 좋았던 구절이 있을 때만 "The same day also had this moment"로 보여 줍니다. 없으면 감사를 권하지 않습니다.
+사용자는 방향을 고르지 않습니다. 안에서는 LLM이 일기에서 좋았던 구절과 힘들었던 구절을 뽑고, 서버가 그 구절이 일기에 정말 있는지 확인한 뒤 정해진 규칙으로 savor와 reframe 중 하나로 이어 갑니다(`lib/direction.ts`). 어느 쪽으로 갔는지는 `ReflectChoiceLog`에 남아서 지어낸 일기로 정확도를 잴 수 있습니다.
+답변이 일기와 맞지 않아도 화면에서 바로잡는 방법은 없습니다. 일기를 고치면 새 답변을 받을 수 있습니다.
 
 ## 언어
 
@@ -51,7 +60,7 @@ Gratitude Lens의 로그인은 Supabase Auth를 씁니다. 여기서는 키 없�
 
 ## 셋이 정할 것
 
-1. **방향을 누가 정하나.** 명세 R1.4는 사용자가 카드 두 장 중에서 고르게 합니다. 버전 2는 AI가 정하고, 답변 아래에 "Look at the good part instead / Look at the hard part instead"만 남겼습니다. 바꾼 기록은 `ReflectChoiceLog`에 남습니다.
+1. **명세 고치기.** 명세 R1.4에는 아직 사용자가 카드 두 장 중에서 고른다고 적혀 있습니다.
 2. **로그인 시기.** 명세에서는 Phase 3인데 앞으로 당겼습니다.
 3. **캐릭터.** 감정 캐릭터 8종과 몽글이가 함께 나옵니다. 하나로 합칠지 정해야 합니다.
 

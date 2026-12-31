@@ -50,7 +50,7 @@ export const ACCESSORIES: Accessory[] = [
   {
     id: "focus_glasses", name: "Focus glasses and pencil", slot: "face", face: "focus",
     line: "For a day when I was lost in one thing",
-    hint: "Opens when you confirm a moment of being absorbed or making steady progress",
+    hint: "Opens when you write about a moment of being absorbed or making steady progress",
     lenses: ["activity.absorption", "environment.focus", "activity.incremental_progress"],
     front: `<g class="acc-pencil" transform="rotate(-32 118 38)">
         <rect x="103" y="34.5" width="27" height="7" rx="1.6" fill="#F3C969" ${line(1.8)}/>
@@ -66,7 +66,7 @@ export const ACCESSORIES: Accessory[] = [
   {
     id: "star_medal", name: "Shiny star medal", slot: "neck", face: "proud",
     line: "A medal for a day when I finished something or was recognized",
-    hint: "Opens when you confirm a moment of finishing something or being recognized",
+    hint: "Opens when you write about a moment of finishing something or being recognized",
     lenses: ["activity.completion", "value.recognition"],
     front: `<path d="M69 82l10 12 10-12" fill="none" stroke="${INK}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
       <path d="M69 82l10 12 10-12" fill="none" stroke="#8FB0D6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
@@ -76,14 +76,14 @@ export const ACCESSORIES: Accessory[] = [
   {
     id: "sprout_bloom", name: "Sprout in bloom", slot: "head", face: "happy",
     line: "The sprout bloomed on a day when I learned and grew",
-    hint: "Opens when you confirm a moment of learning or growing",
+    hint: "Opens when you write about a moment of learning or growing",
     lenses: ["activity.growth"],
     front: flower(78, 4, "#F5B8C4", 4),
   },
   {
     id: "teacup", name: "Warm teacup", slot: "hand", face: "happy",
     line: "A teacup for a day when I took things slowly",
-    hint: "Opens when you confirm a day when you enjoyed a good moment slowly",
+    hint: "Opens when you write about a day when you enjoyed a good moment slowly",
     lenses: ["activity.savoring", "activity.sensory_pleasure"],
     front: `<path d="M134 64c-2-2.5 2-3.5 0-6.5M140.5 64c-2-2.5 2-3.5 0-6.5" fill="none" stroke="#C4A385" stroke-width="1.6" stroke-linecap="round"/>
       <path d="M129 68.5h17v6a8.5 8.5 0 0 1-17 0Z" fill="#FFFDF7" ${line()}/>
@@ -93,7 +93,7 @@ export const ACCESSORIES: Accessory[] = [
   {
     id: "polaroid", name: "Memory camera", slot: "hand",
     line: "A camera for a day when I brought back a good memory",
-    hint: "Opens when you confirm a moment of remembering good times",
+    hint: "Opens when you write about a moment of remembering good times",
     lenses: ["activity.reminiscence"],
     front: `<rect x="127" y="68.5" width="8" height="4.5" rx="1.5" fill="#CFDCE6" ${line(1.7)}/>
       <rect x="124" y="72" width="25" height="18" rx="3.5" fill="#CFDCE6" ${line()}/>
@@ -104,7 +104,7 @@ export const ACCESSORIES: Accessory[] = [
   {
     id: "heart_balloon", name: "Heart balloon", slot: "hand", face: "happy",
     line: "A balloon for a day when I shared my heart with someone",
-    hint: "Opens when you find gratitude in time with other people",
+    hint: "Opens when you write about time with other people",
     lenses: ["relationship.open_conversation", "relationship.being_understood", "relationship.mutual_attention", "relationship.shared_presence", "relationship.authenticity", "relationship.shared_energy"],
     front: `<path d="M17 71c-4-8 2-15-3-25" fill="none" stroke="${INK}" stroke-width="1.4" stroke-linecap="round"/>
       <path d="M14 46c-8-5-12-10-12-15a6 6 0 0 1 12-2.5 6 6 0 0 1 12 2.5c0 5-4 10-12 15Z" fill="#F2A9A9" ${line()}/>
@@ -113,7 +113,7 @@ export const ACCESSORIES: Accessory[] = [
   {
     id: "explorer_hat", name: "Explorer hat", slot: "head",
     line: "A hat for a day when I saw somewhere new or felt excited",
-    hint: "Opens when you confirm a new experience or something you look forward to",
+    hint: "Opens when you write about a new experience or something you look forward to",
     lenses: ["relationship.shared_discovery", "environment.discovery", "emotion.anticipation"],
     front: `<g transform="rotate(-12 56 32)">
         <ellipse cx="56" cy="34" rx="26" ry="6.2" fill="#D9B98A" ${line(2)}/>
@@ -125,7 +125,7 @@ export const ACCESSORIES: Accessory[] = [
   {
     id: "ribbon_bow", name: "Reconnecting ribbon", slot: "head",
     line: "A ribbon for a day when I reconnected or belonged",
-    hint: "Opens when you confirm a moment of getting back in touch or belonging",
+    hint: "Opens when you write about a moment of getting back in touch or belonging",
     lenses: ["relationship.reconnection", "value.belonging"],
     front: `<g transform="rotate(14 113 31)">
         <path d="M111 33l-4 9M115 33l4 9" stroke="${INK}" stroke-width="4.4" stroke-linecap="round"/>
@@ -138,7 +138,7 @@ export const ACCESSORIES: Accessory[] = [
   {
     id: "cozy_scarf", name: "Cozy scarf", slot: "neck", face: "happy",
     line: "A scarf for a day when I received someone's care and effort",
-    hint: "Opens when you confirm care or help that someone gave you",
+    hint: "Opens when you write about care or help that someone gave you",
     lenses: ["relationship.being_remembered", "relationship.time_given", "value.receiving_care", "value.practical_help", "value.care"],
     front: `<path d="M98 88l3 16 9-2-3-15Z" fill="#E8B69F" ${line()}/>
       <path d="M101.6 104l.5 3M105 103.3l.6 3M108.4 102.6l.6 3" stroke="${INK}" stroke-width="1.4" stroke-linecap="round"/>
@@ -149,7 +149,7 @@ export const ACCESSORIES: Accessory[] = [
   {
     id: "watering_can", name: "Little watering can", slot: "hand", face: "proud",
     line: "A watering can for a day when I helped someone",
-    hint: "Opens when you confirm a moment when you helped someone",
+    hint: "Opens when you write about a moment when you helped someone",
     lenses: ["value.contribution"],
     front: `<path d="M142 78l10-8" stroke="${INK}" stroke-width="5.4" stroke-linecap="round"/>
       <path d="M142 78l10-8" stroke="#B9C79C" stroke-width="2.6" stroke-linecap="round"/>
@@ -161,7 +161,7 @@ export const ACCESSORIES: Accessory[] = [
   {
     id: "flower_crown", name: "Wildflower crown", slot: "head", face: "happy",
     line: "A crown for a day when I leaned on nature or the mood of a place",
-    hint: "Opens when you find gratitude in nature or the mood of a place",
+    hint: "Opens when you write about nature or the mood of a place",
     lenses: ["environment.nature", "environment.atmosphere"],
     front: `<path d="M45 30c4-2 7-4 9-7M60 23c3-1 5-2 7-3M95 21c3 1 6 2 8 4M110 27c3 2 6 3 8 6" fill="none" stroke="#70824E" stroke-width="2" stroke-linecap="round"/>
       ${flower(42, 33, "#F5B8C4")}${flower(56, 25, "#FFF3C4")}${flower(67, 21, "#C9BED9")}
@@ -170,7 +170,7 @@ export const ACCESSORIES: Accessory[] = [
   {
     id: "nightcap", name: "Cozy nightcap", slot: "head", face: "cozy", hidesSprout: true,
     line: "A nightcap for a day when I could relax and rest",
-    hint: "Opens when you confirm relief or a familiar comfort",
+    hint: "Opens when you write about relief or a familiar comfort",
     lenses: ["environment.familiarity", "environment.eased_routine", "emotion.relief", "value.time_margin"],
     front: `<path d="M47 33C50 11 84 0 107 11c12 6 21 18 23 33-6-8-13-14-23-15Z" fill="#C9BED9" ${line(2)}/>
       <path d="M60 18l2 1M80 10l2 .6M98 14l1.6 1.4M112 22l1.4 1.6" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
@@ -181,7 +181,7 @@ export const ACCESSORIES: Accessory[] = [
   {
     id: "hero_cape", name: "Cape of courage", slot: "back", face: "proud",
     line: "A cape for a day when I took a step even though I was nervous",
-    hint: "Opens when you confirm a moment when you were brave",
+    hint: "Opens when you write about a moment when you were brave",
     lenses: ["self.courage"],
     back: `<path d="M40 58C18 72 6 94 3 110c13-6 25-6 37 0 12-5 24-5 36 0 12-5 24-5 36 0 12-6 25-6 38 0-3-16-15-38-37-52Z" fill="#E58E8E" ${line(2)}/>
       <path d="M14 96c2-9 7-18 13-25M139 96c-2-9-7-18-13-25" fill="none" stroke="#F4B9B9" stroke-width="2" stroke-linecap="round"/>`,
@@ -191,7 +191,7 @@ export const ACCESSORIES: Accessory[] = [
   {
     id: "leaf_umbrella", name: "Leaf umbrella", slot: "hand",
     line: "An umbrella for a day when I paused and kept my own pace",
-    hint: "Opens when you confirm a short pause or a choice of your own",
+    hint: "Opens when you write about a short pause or a choice of your own",
     lenses: ["value.balance", "value.choice"],
     front: `<path d="M17 71c1-12 4-26 9-40" fill="none" stroke="#70824E" stroke-width="2.3" stroke-linecap="round"/>
       <path d="M1 36C5 16 40 9 55 27c-12-4-21-2-29 4-8-3-17-1-25 5Z" fill="#A7B877" stroke="#70824E" stroke-width="2" stroke-linejoin="round"/>
@@ -200,7 +200,7 @@ export const ACCESSORIES: Accessory[] = [
   {
     id: "heart_patch", name: "Heart bandage", slot: "cheek",
     line: "A bandage for a day when I comforted a hurting heart",
-    hint: "Opens when you confirm a moment of comforting or understanding yourself",
+    hint: "Opens when you write about a hard day",
     lenses: ["self.compassion", "self.support", "emotion.mixed"],
     front: `<g transform="rotate(-18 103 77)">
         <rect x="94" y="73" width="18" height="8" rx="4" fill="#F6DDBF" ${line(1.5)}/>

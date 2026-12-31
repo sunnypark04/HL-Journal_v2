@@ -115,7 +115,7 @@ function MoodMark({ moods }: { moods: Moods | null }) {
 
 export function EntryCard({ entry, onOpen }: { entry: Entry; onOpen: () => void }) {
   const top = strongestEmotion(entry.moods);
-  const answer = entry.reflection?.confirmedText;
+  const answer = entry.reflection?.body;
   return (
     <button type="button" onClick={onOpen} className="block w-full rounded-3xl bg-white p-4 text-left shadow-sm">
       <p className="line-clamp-3 whitespace-pre-line text-[15px] leading-relaxed text-gray-900">{entry.content}</p>
@@ -123,7 +123,7 @@ export function EntryCard({ entry, onOpen }: { entry: Entry; onOpen: () => void 
         {top && top.value > 0 && <span className="flex items-center gap-1"><i className="h-2.5 w-2.5 rounded-full" style={{ background: top.color }} />{top.label} {top.value}</span>}
         {entry.tags.slice(0, 3).map((t) => <span key={t}>#{t}</span>)}
       </p>
-      {answer && <p className="mt-3 border-t border-gray-100 pt-3 text-[13px] leading-relaxed text-gray-700">{entry.reflection!.direction === "SAVOR" ? "Savored" : "Reframed"}: {answer}</p>}
+      {answer && <p className="mt-3 border-t border-gray-100 pt-3 text-[13px] leading-relaxed text-gray-700"><span className="text-gray-500">Mongle:</span> {answer}</p>}
     </button>
   );
 }

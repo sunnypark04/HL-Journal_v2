@@ -164,7 +164,7 @@ function pickSlotValue(candidates: string[], blocked: Set<string>, entryText: st
       /^[\p{Script=Latin}\p{M}\d\s'’.-]+$/u.test(word) &&
       !blocked.has(word.toLowerCase()) &&
       compact(entryText).includes(compact(word))
-    ) return word;
+    ) return word.replace(/^(my|our)\b/, "your"); // 몽글이 일기 쓴 사람에게 하는 말이다
   }
   return "";
 }

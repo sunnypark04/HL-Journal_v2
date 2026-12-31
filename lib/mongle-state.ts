@@ -8,12 +8,12 @@ import type { Entry, MongleState } from "@/types/journal";
 export const recordedDays = (entries: Entry[]) => new Set(entries.map((e) => e.occurredOn)).size;
 
 /**
- * 기록이 주는 소품. 음미한 날은 렌즈에 맞는 소품, 다시 본 날은 하트 반창고.
+ * 기록이 주는 소품. 좋았던 날은 렌즈에 맞는 소품, 힘들었던 날은 하트 반창고.
  * 위기 안내가 나온 날에는 보상을 주지 않는다.
  */
 export function accessoryForEntry(entry: Entry): string | null {
   if (entry.crisisFlag) return null;
-  if (!entry.reflection?.confirmedText) return "sparkle";
+  if (!entry.reflection) return "sparkle";
   return entry.reflection.direction === "REFRAME" ? "heart_patch" : accessoryForLens(entry.reflection.lensId);
 }
 
@@ -26,16 +26,16 @@ export function collection(entries: Entry[]): Record<string, number> {
   return counts;
 }
 
-/** 확인한 렌즈만 큰 발견에 센다 */
-export const confirmedLenses = (entries: Entry[]): SavorEntry[] =>
+/** 답변에 나온 렌즈를 큰 발견에 센다 */
+export const answeredLenses = (entries: Entry[]): SavorEntry[] =>
   entries
-    .filter((e) => e.reflection?.direction === "SAVOR" && e.reflection.confirmedText && e.reflection.lensId)
+    .filter((e) => e.reflection?.lensId)
     .map((e) => ({ lensId: e.reflection!.lensId!, confirmedAt: `${e.occurredOn}T00:00:00Z` }));
 
-export const themes = (entries: Entry[]) => themeProgress(confirmedLenses(entries));
+export const themes = (entries: Entry[]) => themeProgress(answeredLenses(entries));
 
 export function unlockedSkins(entries: Entry[]): Set<string> {
-  const levels = discoveryLevels(confirmedLenses(entries));
+  const levels = discoveryLevels(answeredLenses(entries));
   return new Set(["", ...Object.keys(levels).filter((id) => levels[id] >= 1)]);
 }
 

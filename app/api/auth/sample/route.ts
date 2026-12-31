@@ -37,7 +37,6 @@ export async function POST(req: NextRequest) {
           question: s.reframe.question,
           clue: s.reframe.clue,
           evidence: s.reframe.evidence,
-          switched: false,
           book: chunk && s.reframe.idea
             ? { id: chunk.id, label: chunk.distortionType, idea: s.reframe.idea, source: { text: `${chunk.source.title}, ${chunk.source.author}` } }
             : null,
@@ -45,7 +44,7 @@ export async function POST(req: NextRequest) {
         }
       : null;
     const savorLog: SavorLog | null = s.savor
-      ? { acknowledgment: s.savor.ack, question: s.savor.question, evidence: s.savor.evidence, switched: false, variantId: `${s.savor.lensId}#${s.savor.variant + 1}` }
+      ? { acknowledgment: s.savor.ack, question: s.savor.question, evidence: s.savor.evidence, variantId: `${s.savor.lensId}#${s.savor.variant + 1}` }
       : null;
 
     await prisma.journalEntry.create({
@@ -78,9 +77,7 @@ export async function POST(req: NextRequest) {
               angle: s.savor.angle,
               frameworkIds: [...new Set([...ANGLES[s.savor.angle].frameworkIds, ...lens.frameworkIds])],
               reflectionLog: savorLog as unknown as Prisma.InputJsonValue,
-              confirmedText: lens.variants[s.savor.variant],
               confirmedAnswer: s.savor.reply ?? null,
-              confirmedAt: createdAt,
             },
           },
         }),
@@ -90,8 +87,6 @@ export async function POST(req: NextRequest) {
               createdAt,
               entrySummary: s.reframe.ack,
               bookInsights: reframeLog as unknown as Prisma.InputJsonValue,
-              confirmedText: s.reframe.view,
-              confirmedAt: createdAt,
             },
           },
         }),

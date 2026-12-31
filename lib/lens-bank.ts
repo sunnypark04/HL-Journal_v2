@@ -6,7 +6,7 @@
  * - 렌즈 문장(lens statement)은 LLM이 생성하지 않는다.
  *   LLM은 lensId를 순위대로 고르기만 하고, 서버가 이 은행에서 문장을 선택한다.
  * - 변형 문장의 {person}, {place} 슬롯은 일기에 실제로 적힌 이름으로만 채운다.
- * - 모든 문장은 사용자가 확인·수정하는 잠정적 제안이다.
+ * - 몽글이 일기 쓴 사람에게 하는 말이라 "you"로 쓴다. 단정하지 않고 "seem to"로 말한다.
  */
 
 // ─── Source Citations ─────────────────────────────────────────────────────────
@@ -188,9 +188,9 @@ export const LENSES: Record<string, Lens> = {
     frameworkIds: ["gratitude.find-remind-bind", "sdt.needs"],
     basis: "Gratitude helps us notice the relationships that are good for us. This lens looks at which conversations give you energy.",
     variants: [
-      "Having time to talk freely seems to matter to me.",
-      "Like that talk with {person}, I seem to get energy from conversations where I can just say what I think.",
-      "Having someone I can talk to without choosing my words seems to put me at ease.",
+      "Having time to talk freely seems to matter to you.",
+      "Like that talk with {person}, you seem to get energy from conversations where you can just say what you think.",
+      "Having someone you can talk to without choosing your words seems to put you at ease.",
     ],
   },
   "relationship.being_understood": {
@@ -200,9 +200,9 @@ export const LENSES: Record<string, Lens> = {
     frameworkIds: ["gratitude.find-remind-bind", "sdt.needs"],
     basis: "Feeling connected in a relationship is one of our basic psychological needs.",
     variants: [
-      "I seem to relax when someone gets how I feel without a long explanation.",
-      "Like when {person} listened to me just as I was, feeling understood seems to give me a lot of strength.",
-      "Having someone close who shares the same worries seems to matter to me.",
+      "You seem to relax when someone gets how you feel without a long explanation.",
+      "Like when {person} listened to you just as you were, feeling understood seems to give you a lot of strength.",
+      "Having someone close who shares the same worries seems to matter to you.",
     ],
   },
   "relationship.mutual_attention": {
@@ -212,9 +212,9 @@ export const LENSES: Record<string, Lens> = {
     frameworkIds: ["gratitude.find-remind-bind"],
     basis: "Gratitude helps us recognize people who respond to us, and brings us closer to them.",
     variants: [
-      "I seem to feel closer to someone when we really listen to each other.",
-      "Like that time with {person}, giving and getting attention seems to fill me up.",
-      "I seem to feel valued when someone responds to what I say.",
+      "You seem to feel closer to someone when you really listen to each other.",
+      "Like that time with {person}, giving and getting attention seems to fill you up.",
+      "You seem to feel valued when someone responds to what you say.",
     ],
   },
   "relationship.shared_presence": {
@@ -224,9 +224,9 @@ export const LENSES: Record<string, Lens> = {
     frameworkIds: ["sdt.needs", "gratitude.find-remind-bind"],
     basis: "Feeling connected in a relationship is one of our basic psychological needs.",
     variants: [
-      "Even without doing anything special, being with someone I like seems to stay with me warmly.",
-      "Like the time I spent with {person}, just being in the same place seems to be enough for me.",
-      "Sharing time with someone in the middle of a busy day seems precious to me.",
+      "Even without doing anything special, being with someone you like seems to stay with you warmly.",
+      "Like the time you spent with {person}, just being in the same place seems to be enough for you.",
+      "Sharing time with someone in the middle of a busy day seems precious to you.",
     ],
   },
   "relationship.authenticity": {
@@ -236,9 +236,9 @@ export const LENSES: Record<string, Lens> = {
     frameworkIds: ["kssas.public", "sdt.needs"],
     basis: "This is a view that notices the self you show in your relationships.",
     variants: [
-      "I seem to be most at ease in relationships where I don't have to put on an act.",
-      "Like when I'm with {person}, having someone I can be myself around seems precious to me.",
-      "I seem to feel lighter when I can stay myself in front of other people.",
+      "You seem to be most at ease in relationships where you don't have to put on an act.",
+      "Like when you're with {person}, having someone you can be yourself around seems precious to you.",
+      "You seem to feel lighter when you can stay yourself in front of other people.",
     ],
   },
   "relationship.shared_energy": {
@@ -248,9 +248,9 @@ export const LENSES: Record<string, Lens> = {
     frameworkIds: ["gratitude.find-remind-bind", "savoring"],
     basis: "Sharing good feelings lets us enjoy a moment more deeply and brings us closer.",
     variants: [
-      "Laughing hard together, even over nothing, seems to bring me to life.",
-      "Like laughing with {person}, getting excited together seems to brighten me up.",
-      "The day seems to weigh less when I share some fun with someone.",
+      "Laughing hard together, even over nothing, seems to bring you to life.",
+      "Like laughing with {person}, getting excited together seems to brighten you up.",
+      "The day seems to weigh less when you share some fun with someone.",
     ],
   },
   "relationship.shared_discovery": {
@@ -260,9 +260,9 @@ export const LENSES: Record<string, Lens> = {
     frameworkIds: ["gratitude.find-remind-bind", "savoring"],
     basis: "New experiences we share become good memories that bring the relationship back to mind.",
     variants: [
-      "I seem to get more excited when I try a new place or a new thing with someone I like.",
-      "Like looking around {place} with {person}, discovering something together seems special to me.",
-      "Doing something for the first time together seems to bring me closer to people.",
+      "You seem to get more excited when you try a new place or a new thing with someone you like.",
+      "Like looking around {place} with {person}, discovering something together seems special to you.",
+      "Doing something for the first time together seems to bring you closer to people.",
     ],
   },
   "relationship.reconnection": {
@@ -272,9 +272,9 @@ export const LENSES: Record<string, Lens> = {
     frameworkIds: ["gratitude.find-remind-bind"],
     basis: "Gratitude brings valued relationships back to mind and ties them together again.",
     variants: [
-      "I seem to feel how precious a relationship is when we get back in touch after a while.",
-      "Like spending time with {person} again, seeing that we are still connected seems to mean a lot to me.",
-      "Having people I'm still comfortable with, even if we rarely meet, seems to make me feel supported.",
+      "You seem to feel how precious a relationship is when you get back in touch after a while.",
+      "Like spending time with {person} again, seeing that you are still connected seems to mean a lot to you.",
+      "Having people you're still comfortable with, even if you rarely meet, seems to make you feel supported.",
     ],
   },
 
@@ -286,9 +286,9 @@ export const LENSES: Record<string, Lens> = {
     frameworkIds: ["gratitude.benefit-appraisal"],
     basis: "Research suggests gratitude grows more from sensing genuine care than from the gift itself.",
     variants: [
-      "The fact that someone thought of me and looked out for me seems to touch me deeply.",
-      "Like {person} thinking of me, the care behind something seems to stay with me longer than the thing itself.",
-      "I seem to feel that I matter when someone waits for me or is happy to see me.",
+      "The fact that someone thought of you and looked out for you seems to touch you deeply.",
+      "Like {person} thinking of you, the care behind something seems to stay with you longer than the thing itself.",
+      "You seem to feel that you matter when someone waits for you or is happy to see you.",
     ],
   },
   "relationship.time_given": {
@@ -298,9 +298,9 @@ export const LENSES: Record<string, Lens> = {
     frameworkIds: ["gratitude.benefit-appraisal"],
     basis: "Gratitude depends on how we see the effort another person made for us.",
     variants: [
-      "It seems to feel special when someone makes time for me on a busy day.",
-      "Like {person} gladly making time, I seem to treasure the time and effort people spend on me.",
-      "A relationship seems to grow stronger for me when someone shares their time with me.",
+      "It seems to feel special when someone makes time for you on a busy day.",
+      "Like {person} gladly making time, you seem to treasure the time and effort people spend on you.",
+      "A relationship seems to grow stronger for you when someone shares their time with you.",
     ],
   },
   "value.belonging": {
@@ -310,9 +310,9 @@ export const LENSES: Record<string, Lens> = {
     frameworkIds: ["sdt.needs"],
     basis: "Feeling that we belong somewhere connects to our basic need for relationships.",
     variants: [
-      "I seem to feel steady when I am naturally part of a group or a relationship.",
-      "Knowing I have a place among the people around me seems to matter to me.",
-      "Like feeling I'm on the same side as {person}, the sense of being in it together seems to give me strength.",
+      "You seem to feel steady when you are naturally part of a group or a relationship.",
+      "Knowing you have a place among the people around you seems to matter to you.",
+      "Like feeling you're on the same side as {person}, the sense of being in it together seems to give you strength.",
     ],
   },
   "value.receiving_care": {
@@ -322,9 +322,9 @@ export const LENSES: Record<string, Lens> = {
     frameworkIds: ["gratitude.benefit-appraisal"],
     basis: "Gratitude depends on how we see the other person's intention, their effort, and how much it helped.",
     variants: [
-      "I seem to feel respected when someone does something small and considerate for me.",
-      "Like what {person} did for me, a quiet kindness seems to stay with me for a long time.",
-      "I seem to feel at ease when someone notices my situation before I say anything.",
+      "You seem to feel respected when someone does something small and considerate for you.",
+      "Like what {person} did for you, a quiet kindness seems to stay with you for a long time.",
+      "You seem to feel at ease when someone notices your situation before you say anything.",
     ],
   },
   "value.practical_help": {
@@ -334,9 +334,9 @@ export const LENSES: Record<string, Lens> = {
     frameworkIds: ["gratitude.benefit-appraisal"],
     basis: "Gratitude is also linked to how much the help we received really helped.",
     variants: [
-      "I seem to feel very grateful when concrete help makes my work easier.",
-      "Like the help from {person}, a hand that really lightens my load seems to give me a lot of strength.",
-      "Moments when I see that I don't have to do it alone seem to make me feel supported.",
+      "You seem to feel very grateful when concrete help makes your work easier.",
+      "Like the help from {person}, a hand that really lightens your load seems to give you a lot of strength.",
+      "Moments when you see that you don't have to do it alone seem to make you feel supported.",
     ],
   },
   "value.care": {
@@ -346,9 +346,9 @@ export const LENSES: Record<string, Lens> = {
     frameworkIds: ["values.benevolence"],
     basis: "Looking after the people close to us is one of the basic values people hold.",
     variants: [
-      "I seem to feel warm myself when I look after someone and show that I care.",
-      "Like looking after {person}, giving something from the heart to people I love seems meaningful to me.",
-      "I seem to find as much joy in giving as in receiving.",
+      "You seem to feel warm yourself when you look after someone and show that you care.",
+      "Like looking after {person}, giving something from the heart to people you love seems meaningful to you.",
+      "You seem to find as much joy in giving as in receiving.",
     ],
   },
   "value.contribution": {
@@ -358,9 +358,9 @@ export const LENSES: Record<string, Lens> = {
     frameworkIds: ["values.benevolence", "sdt.needs"],
     basis: "Helping other people connects to the value of caring and to the sense that \"I can do this.\"",
     variants: [
-      "I seem to feel proud when I know I helped someone.",
-      "Like being there for {person}, sharing what I can do seems rewarding to me.",
-      "Making someone else's day a little better seems meaningful to me.",
+      "You seem to feel proud when you know you helped someone.",
+      "Like being there for {person}, sharing what you can do seems rewarding to you.",
+      "Making someone else's day a little better seems meaningful to you.",
     ],
   },
 
@@ -372,9 +372,9 @@ export const LENSES: Record<string, Lens> = {
     frameworkIds: ["kssas.environmental"],
     basis: "This is the view of awareness of surroundings: noticing how the environment affected how you felt.",
     variants: [
-      "The mood of a place, its light, sounds, and colors, seems to affect how I feel a lot.",
-      "Being somewhere with a nice mood, like {place}, seems to help me slow down.",
-      "I seem to remember a day more fondly when I like the mood of where I was.",
+      "The mood of a place, its light, sounds, and colors, seems to affect how you feel a lot.",
+      "Being somewhere with a nice mood, like {place}, seems to help you slow down.",
+      "You seem to remember a day more fondly when you like the mood of where you were.",
     ],
   },
   "environment.familiarity": {
@@ -384,9 +384,9 @@ export const LENSES: Record<string, Lens> = {
     frameworkIds: ["kssas.environmental"],
     basis: "This is the view of awareness of surroundings: noticing how the environment affected how you felt.",
     variants: [
-      "I seem to unwind most easily in a familiar, comfortable place.",
-      "It seems easier for me to let go of tension somewhere I know well, like {place}.",
-      "Familiar surroundings I can predict seem to make me feel secure.",
+      "You seem to unwind most easily in a familiar, comfortable place.",
+      "It seems easier for you to let go of tension somewhere you know well, like {place}.",
+      "Familiar surroundings you can predict seem to make you feel secure.",
     ],
   },
   "environment.focus": {
@@ -396,9 +396,9 @@ export const LENSES: Record<string, Lens> = {
     frameworkIds: ["kssas.environmental", "flow"],
     basis: "Noticing which surroundings help you focus is another way to know yourself.",
     variants: [
-      "I seem to do better when I have a place where I can put my mind to one thing.",
-      "Being somewhere that helps me focus, like {place}, seems to let me face hard work calmly.",
-      "My thoughts seem to get clearer when things around me are in order.",
+      "You seem to do better when you have a place where you can put your mind to one thing.",
+      "Being somewhere that helps you focus, like {place}, seems to let you face hard work calmly.",
+      "Your thoughts seem to get clearer when things around you are in order.",
     ],
   },
   "environment.discovery": {
@@ -408,9 +408,9 @@ export const LENSES: Record<string, Lens> = {
     frameworkIds: ["restoration", "kssas.environmental"],
     basis: "Research suggests that new and interesting places take us out of routine and help restore attention.",
     variants: [
-      "Finding something new while looking around an unfamiliar place seems to refresh me.",
-      "I seem to get excited when I walk around somewhere with a lot to see, like {place}.",
-      "Getting out of my routine and seeing something new seems to give me energy.",
+      "Finding something new while looking around an unfamiliar place seems to refresh you.",
+      "You seem to get excited when you walk around somewhere with a lot to see, like {place}.",
+      "Getting out of your routine and seeing something new seems to give you energy.",
     ],
   },
   "environment.nature": {
@@ -420,9 +420,9 @@ export const LENSES: Record<string, Lens> = {
     frameworkIds: ["restoration", "kssas.environmental"],
     basis: "Time in nature is known to help restore tired attention.",
     variants: [
-      "I seem to feel lighter when I notice sunlight, wind, or a change in the weather.",
-      "Like getting some fresh air at {place}, my mind seems to rest when I am close to nature.",
-      "Small moments of noticing the season and the weather seem to give me some space.",
+      "You seem to feel lighter when you notice sunlight, wind, or a change in the weather.",
+      "Like getting some fresh air at {place}, your mind seems to rest when you are close to nature.",
+      "Small moments of noticing the season and the weather seem to give you some space.",
     ],
   },
   "environment.eased_routine": {
@@ -432,9 +432,9 @@ export const LENSES: Record<string, Lens> = {
     frameworkIds: ["kssas.environmental"],
     basis: "This is a view that notices how a small change in daily conditions affected how you felt.",
     variants: [
-      "When my commute or routine gets even a little easier, the whole day seems lighter.",
-      "I seem to be very grateful when something repetitive takes less effort.",
-      "When a small daily hassle goes away, I seem to have more room in my mind too.",
+      "When your commute or routine gets even a little easier, the whole day seems lighter.",
+      "You seem to be very grateful when something repetitive takes less effort.",
+      "When a small daily hassle goes away, you seem to have more room in your mind too.",
     ],
   },
 
@@ -446,9 +446,9 @@ export const LENSES: Record<string, Lens> = {
     frameworkIds: ["flow"],
     basis: "Flow, being deeply absorbed in something with the right amount of challenge, is said to be satisfying in itself.",
     variants: [
-      "Getting so absorbed that I lose track of time seems to fill me up.",
-      "When I'm absorbed in something I like, the noise in my head seems to clear.",
-      "Time when I can fully focus seems to be a kind of rest for me.",
+      "Getting so absorbed that you lose track of time seems to fill you up.",
+      "When you're absorbed in something you like, the noise in your head seems to clear.",
+      "Time when you can fully focus seems to be a kind of rest for you.",
     ],
   },
   "activity.completion": {
@@ -458,9 +458,9 @@ export const LENSES: Record<string, Lens> = {
     frameworkIds: ["sdt.needs"],
     basis: "Competence, the sense that \"I can do this,\" is one of our basic psychological needs.",
     variants: [
-      "The clean feeling of finishing something seems to give me a lot of strength.",
-      "Even if it isn't perfect, knowing it's done seems to move me forward.",
-      "When I finish something I had to do, I seem to put down a weight as well.",
+      "The clean feeling of finishing something seems to give you a lot of strength.",
+      "Even if it isn't perfect, knowing it's done seems to move you forward.",
+      "When you finish something you had to do, you seem to put down a weight as well.",
     ],
   },
   "activity.incremental_progress": {
@@ -470,9 +470,9 @@ export const LENSES: Record<string, Lens> = {
     frameworkIds: ["sdt.needs"],
     basis: "The sense of getting a little better builds competence, the feeling that \"I can do this.\"",
     variants: [
-      "I seem to feel proud when I break something big into small steps and do them one by one.",
-      "Knowing I'm moving forward step by step seems to reassure me.",
-      "I seem to get energy when I notice that I'm getting there, even slowly.",
+      "You seem to feel proud when you break something big into small steps and do them one by one.",
+      "Knowing you're moving forward step by step seems to reassure you.",
+      "You seem to get energy when you notice that you're getting there, even slowly.",
     ],
   },
   "activity.growth": {
@@ -482,9 +482,9 @@ export const LENSES: Record<string, Lens> = {
     frameworkIds: ["sdt.needs"],
     basis: "Learning and growing connects to basic needs such as competence and autonomy.",
     variants: [
-      "I seem to feel more joy when I learn something new or do better than yesterday.",
-      "Seeing that I'm growing little by little seems to matter to me.",
-      "I seem to enjoy the very act of learning something I didn't know.",
+      "You seem to feel more joy when you learn something new or do better than yesterday.",
+      "Seeing that you're growing little by little seems to matter to you.",
+      "You seem to enjoy the very act of learning something you didn't know.",
     ],
   },
   "activity.savoring": {
@@ -494,9 +494,9 @@ export const LENSES: Record<string, Lens> = {
     frameworkIds: ["savoring"],
     basis: "Savoring, keeping your attention on a good moment and enjoying it fully, helps a positive experience last.",
     variants: [
-      "Happiness seems to last longer when I enjoy a good moment without rushing.",
-      "Staying a while with a small pleasure seems to be a rest for me.",
-      "I seem to be most at ease when I can savor the moment I'm in.",
+      "Happiness seems to last longer when you enjoy a good moment without rushing.",
+      "Staying a while with a small pleasure seems to be a rest for you.",
+      "You seem to be most at ease when you can savor the moment you're in.",
     ],
   },
   "activity.sensory_pleasure": {
@@ -506,9 +506,9 @@ export const LENSES: Record<string, Lens> = {
     frameworkIds: ["savoring"],
     basis: "Paying attention to tastes, sounds, and scents is also a way of savoring a good moment.",
     variants: [
-      "Small pleasures I can taste, hear, or feel seem to change the mood of my day.",
-      "Fully feeling something I like with my senses seems to be a small happiness for me.",
-      "Even one small thing that wakes up my senses seems to change how I feel.",
+      "Small pleasures you can taste, hear, or feel seem to change the mood of your day.",
+      "Fully feeling something you like with your senses seems to be a small happiness for you.",
+      "Even one small thing that wakes up your senses seems to change how you feel.",
     ],
   },
   "activity.reminiscence": {
@@ -518,9 +518,9 @@ export const LENSES: Record<string, Lens> = {
     frameworkIds: ["savoring"],
     basis: "Bringing back good memories and enjoying them again is also a form of savoring.",
     variants: [
-      "Remembering good times seems to give me warmth even now.",
-      "Like meeting an old memory at {place}, I seem to treasure moments when I can savor the past again.",
-      "One memory brought back by something small seems to soften my day.",
+      "Remembering good times seems to give you warmth even now.",
+      "Like meeting an old memory at {place}, you seem to treasure moments when you can savor the past again.",
+      "One memory brought back by something small seems to soften your day.",
     ],
   },
 
@@ -532,9 +532,9 @@ export const LENSES: Record<string, Lens> = {
     frameworkIds: ["sdt.needs", "gratitude.benefit-appraisal"],
     basis: "Feeling that our effort is accepted feeds both competence and the sense of connection.",
     variants: [
-      "I seem to get a lot of strength when someone notices my effort or my ideas.",
-      "Like {person} noticing my hard work, being recognized for what I put in seems to stay with me.",
-      "When my opinion is received well, I seem to find the courage to speak up again.",
+      "You seem to get a lot of strength when someone notices your effort or your ideas.",
+      "Like {person} noticing your hard work, being recognized for what you put in seems to stay with you.",
+      "When your opinion is received well, you seem to find the courage to speak up again.",
     ],
   },
   "self.courage": {
@@ -544,9 +544,9 @@ export const LENSES: Record<string, Lens> = {
     frameworkIds: ["kssas.public", "sdt.needs"],
     basis: "This is a view that notices the choices and attitude you showed in the scene. The sense that you chose it yourself connects to autonomy.",
     variants: [
-      "I seem to trust myself a little more when I decide to try even though I'm nervous.",
-      "I seem to feel very proud when I get past my hesitation and say what I think.",
-      "The fact that I was brave seems to mean more to me than how it turned out.",
+      "You seem to trust yourself a little more when you decide to try even though you're nervous.",
+      "You seem to feel very proud when you get past your hesitation and say what you think.",
+      "The fact that you were brave seems to mean more to you than how it turned out.",
     ],
   },
 
@@ -558,9 +558,9 @@ export const LENSES: Record<string, Lens> = {
     frameworkIds: ["sdt.needs"],
     basis: "Autonomy, the sense that you are choosing for yourself, is one of our basic psychological needs.",
     variants: [
-      "I seem to feel at ease when I can choose my own way and my own pace.",
-      "I seem to be more satisfied with time I chose than with a schedule someone set for me.",
-      "Deciding for myself seems to make the day feel like mine.",
+      "You seem to feel at ease when you can choose your own way and your own pace.",
+      "You seem to be more satisfied with time you chose than with a schedule someone set for you.",
+      "Deciding for yourself seems to make the day feel like yours.",
     ],
   },
   "value.balance": {
@@ -570,9 +570,9 @@ export const LENSES: Record<string, Lens> = {
     frameworkIds: ["restoration"],
     basis: "Research suggests that stepping away from what we have to do helps restore tired attention.",
     variants: [
-      "Short pauses in a busy day seem to keep me in balance.",
-      "Moments to breathe, away from what I have to do, seem to be something I really need.",
-      "I seem to feel steadier when rest and work are in balance.",
+      "Short pauses in a busy day seem to keep you in balance.",
+      "Moments to breathe, away from what you have to do, seem to be something you really need.",
+      "You seem to feel steadier when rest and work are in balance.",
     ],
   },
   "value.time_margin": {
@@ -582,9 +582,9 @@ export const LENSES: Record<string, Lens> = {
     frameworkIds: ["sdt.needs"],
     basis: "Having room to move at your own pace connects to autonomy, the sense that you run your own day.",
     variants: [
-      "I seem to have a calmer day when I have time and don't need to rush.",
-      "Even a little spare time seems to put me at ease, because I can move at my own pace.",
-      "A morning or an evening without being chased by time seems to matter to me more than I thought.",
+      "You seem to have a calmer day when you have time and don't need to rush.",
+      "Even a little spare time seems to put you at ease, because you can move at your own pace.",
+      "A morning or an evening without being chased by time seems to matter to you more than you thought.",
     ],
   },
 
@@ -596,9 +596,9 @@ export const LENSES: Record<string, Lens> = {
     frameworkIds: ["kssas.private"],
     basis: "This is the view of private self-awareness: noticing your own feelings and reactions as they were.",
     variants: [
-      "When the tension eases, I seem to notice how hard I had been trying.",
-      "Being able to let go of tension seems to leave me more grateful than I expected.",
-      "Small moments when I can relax seem to be the rest I need.",
+      "When the tension eases, you seem to notice how hard you had been trying.",
+      "Being able to let go of tension seems to leave you more grateful than you expected.",
+      "Small moments when you can relax seem to be the rest you need.",
     ],
   },
   "emotion.anticipation": {
@@ -608,9 +608,9 @@ export const LENSES: Record<string, Lens> = {
     frameworkIds: ["savoring", "kssas.private"],
     basis: "Enjoying something good before it happens is also a form of savoring.",
     variants: [
-      "Looking forward to something seems to give me energy for today as well.",
-      "Everyday life seems livelier when there's something I'm waiting for.",
-      "Even one small plan makes me look forward to the day, so excitement seems to be important energy for me.",
+      "Looking forward to something seems to give you energy for today as well.",
+      "Everyday life seems livelier when there's something you're waiting for.",
+      "Even one small plan makes you look forward to the day, so excitement seems to be important energy for you.",
     ],
   },
   "emotion.mixed": {
@@ -620,9 +620,9 @@ export const LENSES: Record<string, Lens> = {
     frameworkIds: ["kssas.private"],
     basis: "This is the view of private self-awareness: noticing feelings as they are, even when they don't settle into one.",
     variants: [
-      "Even when I'm both glad and a little sad, I seem to be able to find the part I'm thankful for.",
-      "I seem to feel easier when I accept a day that doesn't settle into one feeling.",
-      "Even when my feelings are complicated, part of me seems to hold on to the good moment.",
+      "Even when you're both glad and a little sad, you seem to be able to find the part you're thankful for.",
+      "You seem to feel easier when you accept a day that doesn't settle into one feeling.",
+      "Even when your feelings are complicated, part of you seems to hold on to the good moment.",
     ],
   },
 
@@ -634,9 +634,9 @@ export const LENSES: Record<string, Lens> = {
     frameworkIds: ["self-distancing.observer"],
     basis: "When you step back, you can see what held you up even on a hard day.",
     variants: [
-      "On a heavy day, I seem to have noticed that one small action can hold me up.",
-      "Knowing what gets me through a hard day seems to help me.",
-      "Having my own way of comforting myself when I'm worn out seems reassuring to me.",
+      "On a heavy day, you seem to have noticed that one small action can hold you up.",
+      "Knowing what gets you through a hard day seems to help you.",
+      "Having your own way of comforting yourself when you're worn out seems reassuring to you.",
     ],
   },
   "self.compassion": {
@@ -646,9 +646,9 @@ export const LENSES: Record<string, Lens> = {
     frameworkIds: ["self-compassion"],
     basis: "Treating yourself with kindness in a hard moment, instead of pushing yourself, is called self-compassion.",
     variants: [
-      "I seem to feel a little lighter when I understand myself in a hard moment instead of pushing myself.",
-      "Telling myself it's okay not to be perfect seems to be something I need.",
-      "When I recognize how hard I tried, I seem to find my strength again.",
+      "You seem to feel a little lighter when you understand yourself in a hard moment instead of pushing yourself.",
+      "Telling yourself it's okay not to be perfect seems to be something you need.",
+      "When you recognize how hard you tried, you seem to find your strength again.",
     ],
   },
 };

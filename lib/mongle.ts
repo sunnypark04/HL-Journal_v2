@@ -220,32 +220,3 @@ export function buildMongleSvg({
   <ellipse cx="96" cy="107" rx="13" ry="6" fill="url(#${gradId})" stroke="${INK}" stroke-width="2"/>
 </svg>`;
 }
-
-// ─── State Reaction Map ───────────────────────────────────────────────────────
-
-/**
- * Short Korean captions Mongle "says" in different app states.
- * Used by the MongleViewer component to show a speech bubble.
- */
-export const MONGLE_REACTIONS: Record<string, string> = {
-  // /write — before saving
-  writing:        "How was your day?",
-  // /write — direction choice shown after saving
-  directionReady: "Which way shall we look at it?",
-  // savor chosen
-  savorChosen:    "Let's savor that good moment a little longer.",
-  // reframe chosen
-  reframeChosen:  "Let's look at it from another angle.",
-  // crisis detected
-  crisis:         "This sounds really hard right now. You don't have to be alone with it.",
-  // savor complete — lens confirmed
-  savorDone:      "You found today's gratitude.",
-  // reframe complete
-  reframeDone:    "Here is a question to think about, slowly.",
-  // discovery unlocked
-  discovered:     "A new discovery has opened!",
-  // generic idle
-  idle:           "I'm here with you today, too.",
-};
-
-export type MongleReaction = keyof typeof MONGLE_REACTIONS;

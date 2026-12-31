@@ -24,8 +24,7 @@ export default function InsightsView({ entries, today, onOpen }: Props) {
   const weekAgo = parseDayKey(today);
   weekAgo.setDate(weekAgo.getDate() - 6);
   const weekKey = localDayKey(weekAgo);
-  const answered = entries.filter((e) => e.reflection?.confirmedText);
-  const savored = answered.filter((e) => e.reflection!.direction === "SAVOR").length;
+  const answered = entries.filter((e) => e.reflection);
 
   return (
     <div className="min-h-full bg-cream px-5 pb-28 pt-5">
@@ -33,11 +32,8 @@ export default function InsightsView({ entries, today, onOpen }: Props) {
       <dl className="grid grid-cols-3 gap-2">
         <Stat label="Last 7 days" value={entries.filter((e) => e.occurredOn >= weekKey).length} />
         <Stat label="Days written" value={recordedDays(entries)} />
-        <Stat label="Replies kept" value={answered.length} />
+        <Stat label="Mongle’s notes" value={answered.length} />
       </dl>
-      {answered.length > 0 && (
-        <p className="mt-2.5 text-center text-[13px] text-gray-600">Savored a good moment {savored}×, reframed a hard one {answered.length - savored}×</p>
-      )}
 
       <Section title="How it felt over time" note={withMood.length >= 2 ? `Last ${Math.min(10, withMood.length)} entries` : ""}>
         <Trend entries={withMood.slice(0, 10).reverse()} />
@@ -217,13 +213,13 @@ function Discoveries({ entries, onOpen }: { entries: Entry[]; onOpen: (id: strin
   const progress = themes(entries);
   const found = progress.filter((t) => t.level >= 1).sort((a, b) => b.count - a.count);
   const growing = progress.filter((t) => t.level === 0 && t.count > 0).sort((a, b) => b.count - a.count).slice(0, 3);
-  if (!found.length && !growing.length) return <Empty>The more replies you keep,<br />the clearer it gets what you are grateful for.</Empty>;
+  if (!found.length && !growing.length) return <Empty>The more you write,<br />the clearer it gets what you are grateful for.</Empty>;
 
   return (
     <div className="space-y-2">
       {found.map((t) => {
         const open = openId === t.id;
-        const mine = entries.filter((e) => e.reflection?.confirmedText && e.reflection.lensId && t.lenses.includes(e.reflection.lensId));
+        const mine = entries.filter((e) => e.reflection?.lensId && t.lenses.includes(e.reflection.lensId));
         return (
           <div key={t.id}>
             <button type="button" aria-expanded={open} onClick={() => setOpenId(open ? null : t.id)} className="flex w-full items-center gap-3 rounded-2xl bg-cream p-3 text-left">

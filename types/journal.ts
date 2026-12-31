@@ -12,6 +12,7 @@ export interface Source {
 
 /** 일기 하나에 대한 답변 하나 */
 export interface Reflection {
+  /** 앱 안에서만 쓴다. 화면에는 이 말을 내보이지 않는다 */
   direction: Direction;
   /** 먼저 마음을 알아주는 한 문장 */
   acknowledgment: string;
@@ -25,9 +26,7 @@ export interface Reflection {
   /** 이론이나 책 근거 */
   basis: { label: string; text: string; sources: Source[] } | null;
   lensId: string | null;
-  /** 사용자가 "다른 쪽으로 볼래요"로 바꾼 답변인지 */
-  switched: boolean;
-  confirmedText: string | null;
+  /** 질문에 사용자가 남긴 한 줄 */
   reply: string | null;
 }
 

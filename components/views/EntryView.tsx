@@ -122,7 +122,7 @@ export default function EntryView({ entry, today, skinId, onBack, onChange, onDe
                   This was a very heavy day. If it’s still hard, <span className="text-green-deep underline underline-offset-4">see who you can talk to</span>
                 </button>
               ) : entry.reflection && !stale ? (
-                <AnswerCard key={entry.reflection.direction} entry={entry} skinId={skinId} onCrisis={() => setCrisis(true)} onChange={onChange} />
+                <AnswerCard key={entry.reflection.body + entry.reflection.question} entry={entry} skinId={skinId} onCrisis={() => setCrisis(true)} onChange={onChange} />
               ) : (
                 <>
                   {stale && <p className="mb-3 text-center text-[13px] leading-relaxed text-gray-600">You changed the diary, so the old reply no longer fits.</p>}

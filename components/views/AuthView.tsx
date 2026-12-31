@@ -41,7 +41,7 @@ export default function AuthView({ onDone }: { onDone: () => Promise<void> }) {
     <div className="flex min-h-dvh flex-col justify-center bg-cream px-6 py-10">
       <div className="text-center">
         <p className="text-[26px] text-gray-900">HL Journal</p>
-        <p className="mt-1.5 text-sm leading-relaxed text-gray-600">Savor the good days.<br />See the hard days another way.</p>
+        <p className="mt-1.5 text-sm leading-relaxed text-gray-600">A gratitude journal<br />with room for hard days, too.</p>
       </div>
       <div className="my-5 flex justify-center"><Mongle width={150} /></div>
 

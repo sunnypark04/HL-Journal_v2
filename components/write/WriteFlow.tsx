@@ -39,7 +39,7 @@ interface Props {
   onClose: (saved: Entry | null) => void;
 }
 
-/** 일기 쓰기 — 감정 → 쓰기 → (위기 안내) → 답변 하나 → 검토 */
+/** 일기 쓰기 — 감정 → 쓰기 → (위기 안내) → 답변 하나 */
 export default function WriteFlow({ today, skinId, draft, onDraft, onEntry, onClose }: Props) {
   const [step, setStep] = useState<Step>({ kind: draft.content.trim() ? "write" : "emotion" });
   const topRef = useRef<HTMLDivElement>(null);
@@ -109,15 +109,14 @@ export default function WriteFlow({ today, skinId, draft, onDraft, onEntry, onCl
 
       {step.kind === "answer" && (
         <>
-          <ScreenHeader title="A note from Mongle" onBack={() => onClose(step.entry)} />
+          <ScreenHeader title="A note from Mongle" />
           <main className="px-5 pt-2">
             <AnswerCard
-              key={step.entry.reflection!.direction}
               entry={step.entry}
               skinId={skinId}
-              onChange={(entry) => { onEntry(entry); setStep({ kind: "answer", entry }); }}
-              onCrisis={() => setStep({ kind: "crisis", entry: step.entry })}
-              onConfirmed={onClose}
+              onChange={onEntry}
+              onCrisis={(entry) => setStep({ kind: "crisis", entry })}
+              onDone={onClose}
             />
           </main>
         </>

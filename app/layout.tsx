@@ -8,7 +8,7 @@ const gowun = Gowun_Dodum({ weight: "400", subsets: ["latin"], variable: "--font
 
 export const metadata: Metadata = {
   title: "HL Journal",
-  description: "A gratitude journal that helps you savor the good days and see the hard days another way",
+  description: "A gratitude journal with room for hard days, too",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

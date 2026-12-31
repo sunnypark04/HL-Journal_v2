@@ -10,7 +10,6 @@ export interface SavorLog {
   acknowledgment: string;
   question: string;
   evidence: string[];
-  switched: boolean;
   variantId: string;
 }
 
@@ -23,7 +22,6 @@ export interface ReframeLog {
   question: string;
   clue: string | null;
   evidence: string[];
-  switched: boolean;
   book: { id: string; label: string; idea: string; source: Source } | null;
   reflectionAnswer: string | null;
 }
@@ -42,7 +40,7 @@ function fromSavor(r: SavorResult): Reflection {
   return {
     direction: "SAVOR",
     acknowledgment: log.acknowledgment ?? "",
-    body: r.lensStatement,
+    body: r.confirmedText ?? r.lensStatement, // confirmedText: 문장을 고칠 수 있던 때의 기록
     question: log.question ?? "",
     clue: null,
     evidence: log.evidence ?? [],
@@ -54,8 +52,6 @@ function fromSavor(r: SavorResult): Reflection {
         }
       : null,
     lensId: r.lensId,
-    switched: Boolean(log.switched),
-    confirmedText: r.confirmedText,
     reply: r.confirmedAnswer,
   };
 }
@@ -66,14 +62,12 @@ function fromReframe(r: CBTInsight): Reflection | null {
   return {
     direction: "REFRAME",
     acknowledgment: r.entrySummary,
-    body: log.view,
+    body: r.confirmedText ?? log.view,
     question: log.question,
     clue: log.clue,
     evidence: log.evidence ?? [],
     basis: log.book ? { label: "An idea from a book", text: log.book.idea, sources: [log.book.source] } : null,
     lensId: null,
-    switched: Boolean(log.switched),
-    confirmedText: r.confirmedText,
     reply: log.reflectionAnswer,
   };
 }

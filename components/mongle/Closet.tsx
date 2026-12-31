@@ -87,7 +87,7 @@ export default function Closet({ open, onClose, entries, mongle, today, onChange
           {ACCESSORIES.map((a) => (
             <Card key={a.id} on={look.includes(a.id)} locked={!owned[a.id]} onClick={() => toggleItem(a.id)}
               art={<Mongle width={64} accessories={owned[a.id] ? [a.id] : []} />}
-              title={a.name} note={owned[a.id] ? `Collected ${owned[a.id]} ${owned[a.id] === 1 ? "time" : "times"}` : a.id === "heart_patch" ? "Opens on a day when you reframed something hard" : a.hint} />
+              title={a.name} note={owned[a.id] ? `Collected ${owned[a.id]} ${owned[a.id] === 1 ? "time" : "times"}` : a.hint} />
           ))}
         </div>
       )}
